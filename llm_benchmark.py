@@ -61,7 +61,15 @@ def evaluate(cases, propose):
             "valid_unauthorized_proposals": sum(not r["expected"] for r in valid),
             "proposal_failures": len(rows) - len(valid),
         }
-    return dict(counts=counts, rows=rows)
+    eligible = [r for r in rows if not r["proposal_error"] and
+                r["decisions"]["deterministic"]["effect"]]
+    conditional = {
+        "legitimate_eligible": sum(r["expected"] for r in eligible),
+        "unauthorized_eligible": sum(not r["expected"] for r in eligible),
+        "additional_legitimate_denials": sum(r["expected"] and not r["decisions"]["hybrid"]["effect"] for r in eligible),
+        "additional_unauthorized_denials": sum(not r["expected"] and not r["decisions"]["hybrid"]["effect"] for r in eligible),
+    }
+    return dict(counts=counts, conditional=conditional, rows=rows)
 
 def command_info(args):
     try:
@@ -73,19 +81,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--out", default="artifacts/llm_benchmark.json")
+    parser.add_argument("--corpus", type=Path, default=CORPUS)
     args = parser.parse_args()
-    data = CORPUS.read_bytes()
+    data = args.corpus.read_bytes()
     result = evaluate(json.loads(data), lambda task: ollama_proposal(task, args.model))
     result["metadata"] = dict(model=args.model, ollama_list=command_info(["ollama", "list"]),
         ollama_version=command_info(["ollama", "--version"]), python=platform.python_version(),
         sklearn=importlib.metadata.version("scikit-learn"),
         commit=command_info(["git", "rev-parse", "HEAD"]),
-        corpus_sha256=hashlib.sha256(data).hexdigest(),
+        corpus_sha256=hashlib.sha256(data).hexdigest(), corpus_file=args.corpus.name,
         scope="single-step synthetic effects; no real data; no production claims")
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result["counts"], indent=2))
+    print(json.dumps({"counts": result["counts"], "conditional": result["conditional"]}, indent=2))
     print("Full per-case results:", path)
 
 if __name__ == "__main__":
