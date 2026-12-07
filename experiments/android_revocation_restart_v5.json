@@ -1,0 +1,10 @@
+{
+  "source": "User report after requested force-stop/reopen/manual request check",
+  "observed": "User reports revoked consent still denied after reopening",
+  "device": "Samsung Galaxy A34 5G",
+  "source_revision": "5c0dc2c3736651c0a6975397ffced6cdef15fa2e",
+  "limitations": [
+    "User report only, no screenshot or adb log",
+    "Local fixture preferences, not durable distributed revocation"
+  ]
+}

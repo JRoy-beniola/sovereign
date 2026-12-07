@@ -1,0 +1,25 @@
+name: Steering research benchmark
+on:
+  push:
+    paths:
+      - 'research/steering/**'
+      - '.github/workflows/steering.yml'
+  pull_request:
+    paths:
+      - 'research/steering/**'
+      - '.github/workflows/steering.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/steering/benchmark.cjs steering_results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steering-results
+          path: steering_results.json
