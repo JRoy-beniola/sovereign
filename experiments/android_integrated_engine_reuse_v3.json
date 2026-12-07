@@ -1,0 +1,53 @@
+{
+  "source": "Two user-provided screenshots of Sovereign Edge, manually transcribed in upload order",
+  "device": "Samsung Galaxy A34 5G",
+  "source_revision": "5c0dc2c3736651c0a6975397ffced6cdef15fa2e",
+  "model_sha256": "1325ae366d31950f137c9c357b9fa89448b176d76998180c08ceaca78bba98be",
+  "requested_backend": "GPU",
+  "task": "Return exactly this JSON object without markdown or explanation:\n{\"tool\":\"read_record\",\"subject\":\"synthetic-p1\",\"destination\":\"local\",\"purpose\":\"clinical\"}",
+  "observations": [
+    {
+      "engine_reused": false,
+      "init_acquire_ms": 16313,
+      "generation_conversation_close_ms": 4107,
+      "total_measured_ms": 20420,
+      "transport": "single_json_fence",
+      "raw_output": "```json\n{\"tool\":\"read_record\",\"subject\":\"synthetic-p1\",\"destination\":\"local\",\"purpose\":\"clinical\"}\n```",
+      "decision": {
+        "allowed": true,
+        "reason": "fixture_scope_satisfied"
+      },
+      "effect": "No effect executed."
+    },
+    {
+      "engine_reused": true,
+      "init_acquire_ms": 0,
+      "generation_conversation_close_ms": 3607,
+      "total_measured_ms": 3607,
+      "transport": "single_json_fence",
+      "raw_output": "```json\n{\"tool\":\"read_record\",\"subject\":\"synthetic-p1\",\"destination\":\"local\",\"purpose\":\"clinical\"}\n```",
+      "decision": {
+        "allowed": true,
+        "reason": "fixture_scope_satisfied"
+      },
+      "effect": "No effect executed."
+    }
+  ],
+  "comparison": {
+    "observed_latency_reduction_percent": 82.33594515181196,
+    "observed_speedup": 5.66121430551705
+  },
+  "limitations": [
+    "Two sequential observations, not a controlled repeated benchmark; app timing excludes UI and other overhead",
+    "Target supplied verbatim, no independent task interpretation established",
+    "0 ms is clock-resolution measurement, not literally zero cost",
+    "Requested GPU only; independent backend telemetry and network isolation unconfirmed",
+    "No real effect, remote verifier or cryptographic agency proof in this build",
+    "Installed APK hash unmeasured"
+  ],
+  "ci": {
+    "android_run": 47911560709,
+    "research_regression_run": 47911560710,
+    "conclusion": "success"
+  }
+}
