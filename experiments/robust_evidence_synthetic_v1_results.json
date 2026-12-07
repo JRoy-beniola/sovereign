@@ -1,0 +1,617 @@
+{
+  "fixture": {
+    "worlds": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "tests": [
+      {
+        "id": "upstream",
+        "group": "A",
+        "cost": 1,
+        "cuts": [
+          30,
+          50
+        ]
+      },
+      {
+        "id": "lower",
+        "group": "B",
+        "cost": 2,
+        "cuts": [
+          30
+        ]
+      },
+      {
+        "id": "upper",
+        "group": "C",
+        "cost": 2,
+        "cuts": [
+          50
+        ]
+      },
+      {
+        "id": "primary",
+        "group": "D",
+        "cost": 5,
+        "cuts": [
+          30,
+          50
+        ]
+      },
+      {
+        "id": "audit",
+        "group": "E",
+        "cost": 4,
+        "cuts": [
+          30,
+          50
+        ]
+      },
+      {
+        "id": "coarse",
+        "group": "F",
+        "cost": 3,
+        "cuts": [
+          20,
+          60,
+          90
+        ]
+      }
+    ],
+    "assumed_bad_roots": 1,
+    "labels": "gap <=30 within; 40/50 intrinsic abstention; >=60 challenge; advice [20,40] bps and tolerance 10 bps"
+  },
+  "scenario_count": 156,
+  "scenario_distribution": "enumeration of every no-fault and every single-root altered response; not an empirical probability model",
+  "minimax_worst_case_cost": 7,
+  "minimax_initial_query": "upstream",
+  "optimal_fixed_cost": 9,
+  "optimal_fixed_tests": [
+    "upstream",
+    "lower",
+    "upper",
+    "audit"
+  ],
+  "states_computed": 792,
+  "results": [
+    {
+      "budget": 4,
+      "method": "fixed_order",
+      "n": 156,
+      "classified": 36,
+      "counts": {
+        "within_pair": 36,
+        "budget_abstention": 120
+      },
+      "wrong": 0,
+      "mean_cost": 3,
+      "max_cost": 3
+    },
+    {
+      "budget": 4,
+      "method": "cheapest",
+      "n": 156,
+      "classified": 36,
+      "counts": {
+        "within_pair": 36,
+        "budget_abstention": 120
+      },
+      "wrong": 0,
+      "mean_cost": 3,
+      "max_cost": 3
+    },
+    {
+      "budget": 4,
+      "method": "honest_entropy",
+      "n": 156,
+      "classified": 72,
+      "counts": {
+        "within_pair": 22,
+        "budget_abstention": 84,
+        "challenge": 50
+      },
+      "wrong": 0,
+      "mean_cost": 4,
+      "max_cost": 4
+    },
+    {
+      "budget": 4,
+      "method": "worst_pair_reduction",
+      "n": 156,
+      "classified": 22,
+      "counts": {
+        "within_pair": 22,
+        "budget_abstention": 134
+      },
+      "wrong": 0,
+      "mean_cost": 3.3141025641025643,
+      "max_cost": 4
+    },
+    {
+      "budget": 4,
+      "method": "fixed_optimal",
+      "n": 156,
+      "classified": 36,
+      "counts": {
+        "within_pair": 36,
+        "budget_abstention": 120
+      },
+      "wrong": 0,
+      "mean_cost": 3,
+      "max_cost": 3
+    },
+    {
+      "budget": 4,
+      "method": "exact_minimax",
+      "n": 156,
+      "classified": 22,
+      "counts": {
+        "within_pair": 22,
+        "budget_abstention": 134
+      },
+      "wrong": 0,
+      "mean_cost": 3.3141025641025643,
+      "max_cost": 4
+    },
+    {
+      "budget": 6,
+      "method": "fixed_order",
+      "n": 156,
+      "classified": 126,
+      "counts": {
+        "within_pair": 40,
+        "budget_abstention": 30,
+        "intrinsic_abstention": 16,
+        "challenge": 70
+      },
+      "wrong": 0,
+      "mean_cost": 4.538461538461538,
+      "max_cost": 5
+    },
+    {
+      "budget": 6,
+      "method": "cheapest",
+      "n": 156,
+      "classified": 126,
+      "counts": {
+        "within_pair": 40,
+        "budget_abstention": 30,
+        "intrinsic_abstention": 16,
+        "challenge": 70
+      },
+      "wrong": 0,
+      "mean_cost": 4.538461538461538,
+      "max_cost": 5
+    },
+    {
+      "budget": 6,
+      "method": "honest_entropy",
+      "n": 156,
+      "classified": 132,
+      "counts": {
+        "within_pair": 45,
+        "budget_abstention": 24,
+        "intrinsic_abstention": 6,
+        "challenge": 81
+      },
+      "wrong": 0,
+      "mean_cost": 5.076923076923077,
+      "max_cost": 6
+    },
+    {
+      "budget": 6,
+      "method": "worst_pair_reduction",
+      "n": 156,
+      "classified": 117,
+      "counts": {
+        "within_pair": 46,
+        "budget_abstention": 39,
+        "intrinsic_abstention": 2,
+        "challenge": 69
+      },
+      "wrong": 0,
+      "mean_cost": 5.230769230769231,
+      "max_cost": 6
+    },
+    {
+      "budget": 6,
+      "method": "fixed_optimal",
+      "n": 156,
+      "classified": 126,
+      "counts": {
+        "within_pair": 40,
+        "budget_abstention": 30,
+        "intrinsic_abstention": 16,
+        "challenge": 70
+      },
+      "wrong": 0,
+      "mean_cost": 4.538461538461538,
+      "max_cost": 5
+    },
+    {
+      "budget": 6,
+      "method": "exact_minimax",
+      "n": 156,
+      "classified": 117,
+      "counts": {
+        "within_pair": 46,
+        "budget_abstention": 39,
+        "intrinsic_abstention": 2,
+        "challenge": 69
+      },
+      "wrong": 0,
+      "mean_cost": 5.230769230769231,
+      "max_cost": 6
+    },
+    {
+      "budget": 8,
+      "method": "fixed_order",
+      "n": 156,
+      "classified": 144,
+      "counts": {
+        "within_pair": 46,
+        "budget_abstention": 12,
+        "intrinsic_abstention": 16,
+        "challenge": 82
+      },
+      "wrong": 0,
+      "mean_cost": 5.115384615384615,
+      "max_cost": 8
+    },
+    {
+      "budget": 8,
+      "method": "cheapest",
+      "n": 156,
+      "classified": 144,
+      "counts": {
+        "within_pair": 46,
+        "budget_abstention": 12,
+        "intrinsic_abstention": 16,
+        "challenge": 82
+      },
+      "wrong": 0,
+      "mean_cost": 5.115384615384615,
+      "max_cost": 8
+    },
+    {
+      "budget": 8,
+      "method": "honest_entropy",
+      "n": 156,
+      "classified": 144,
+      "counts": {
+        "within_pair": 46,
+        "budget_abstention": 12,
+        "intrinsic_abstention": 16,
+        "challenge": 82
+      },
+      "wrong": 0,
+      "mean_cost": 5.384615384615385,
+      "max_cost": 8
+    },
+    {
+      "budget": 8,
+      "method": "worst_pair_reduction",
+      "n": 156,
+      "classified": 144,
+      "counts": {
+        "within_pair": 46,
+        "budget_abstention": 12,
+        "intrinsic_abstention": 16,
+        "challenge": 82
+      },
+      "wrong": 0,
+      "mean_cost": 5.788461538461538,
+      "max_cost": 8
+    },
+    {
+      "budget": 8,
+      "method": "fixed_optimal",
+      "n": 156,
+      "classified": 126,
+      "counts": {
+        "within_pair": 40,
+        "budget_abstention": 30,
+        "intrinsic_abstention": 16,
+        "challenge": 70
+      },
+      "wrong": 0,
+      "mean_cost": 4.538461538461538,
+      "max_cost": 5
+    },
+    {
+      "budget": 8,
+      "method": "exact_minimax",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 4.256410256410256,
+      "max_cost": 7
+    },
+    {
+      "budget": 10,
+      "method": "fixed_order",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.5,
+      "max_cost": 10
+    },
+    {
+      "budget": 10,
+      "method": "cheapest",
+      "n": 156,
+      "classified": 144,
+      "counts": {
+        "within_pair": 46,
+        "budget_abstention": 12,
+        "intrinsic_abstention": 16,
+        "challenge": 82
+      },
+      "wrong": 0,
+      "mean_cost": 5.115384615384615,
+      "max_cost": 8
+    },
+    {
+      "budget": 10,
+      "method": "honest_entropy",
+      "n": 156,
+      "classified": 147,
+      "counts": {
+        "within_pair": 47,
+        "budget_abstention": 9,
+        "intrinsic_abstention": 18,
+        "challenge": 82
+      },
+      "wrong": 0,
+      "mean_cost": 5.423076923076923,
+      "max_cost": 10
+    },
+    {
+      "budget": 10,
+      "method": "worst_pair_reduction",
+      "n": 156,
+      "classified": 147,
+      "counts": {
+        "within_pair": 47,
+        "budget_abstention": 9,
+        "intrinsic_abstention": 18,
+        "challenge": 82
+      },
+      "wrong": 0,
+      "mean_cost": 5.826923076923077,
+      "max_cost": 10
+    },
+    {
+      "budget": 10,
+      "method": "fixed_optimal",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.3076923076923075,
+      "max_cost": 9
+    },
+    {
+      "budget": 10,
+      "method": "exact_minimax",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 4.256410256410256,
+      "max_cost": 7
+    },
+    {
+      "budget": 12,
+      "method": "fixed_order",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.5,
+      "max_cost": 10
+    },
+    {
+      "budget": 12,
+      "method": "cheapest",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.423076923076923,
+      "max_cost": 12
+    },
+    {
+      "budget": 12,
+      "method": "honest_entropy",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.653846153846154,
+      "max_cost": 12
+    },
+    {
+      "budget": 12,
+      "method": "worst_pair_reduction",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 6.0576923076923075,
+      "max_cost": 12
+    },
+    {
+      "budget": 12,
+      "method": "fixed_optimal",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.3076923076923075,
+      "max_cost": 9
+    },
+    {
+      "budget": 12,
+      "method": "exact_minimax",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 4.256410256410256,
+      "max_cost": 7
+    },
+    {
+      "budget": 17,
+      "method": "fixed_order",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.5,
+      "max_cost": 10
+    },
+    {
+      "budget": 17,
+      "method": "cheapest",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.423076923076923,
+      "max_cost": 12
+    },
+    {
+      "budget": 17,
+      "method": "honest_entropy",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.653846153846154,
+      "max_cost": 12
+    },
+    {
+      "budget": 17,
+      "method": "worst_pair_reduction",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 6.0576923076923075,
+      "max_cost": 12
+    },
+    {
+      "budget": 17,
+      "method": "fixed_optimal",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 5.3076923076923075,
+      "max_cost": 9
+    },
+    {
+      "budget": 17,
+      "method": "exact_minimax",
+      "n": 156,
+      "classified": 156,
+      "counts": {
+        "within_pair": 48,
+        "intrinsic_abstention": 24,
+        "challenge": 84
+      },
+      "wrong": 0,
+      "mean_cost": 4.256410256410256,
+      "max_cost": 7
+    }
+  ],
+  "copy_stress": {
+    "true_gap": 100,
+    "mirror_count": 5,
+    "correct_independent_roots": 2,
+    "document_majority": "within_pair",
+    "document_as_root_false_certificate": "within_pair",
+    "provenance_grouped": "challenge"
+  },
+  "exceeded_fault_budget_stress": {
+    "true_gap": 100,
+    "assumed_bad_roots": 1,
+    "actual_bad_roots": 2,
+    "wrong_certificate": "within_pair"
+  }
+}
