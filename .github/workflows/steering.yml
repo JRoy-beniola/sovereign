@@ -23,6 +23,7 @@ jobs:
       - run: node research/steering/benchmark.cjs steering_results.json
       - run: python3 research/steering/llm_probe.py --self-test
       - run: python3 research/evidence/amfi_snapshot.py --self-test
+      - run: python3 research/evidence/paired_witness.py --self-test
       - uses: actions/upload-artifact@v4
         with:
           name: steering-results

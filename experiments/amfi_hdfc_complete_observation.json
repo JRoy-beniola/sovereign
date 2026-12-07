@@ -1,0 +1,60 @@
+{
+  "source": "User-supplied archive; all page and recheck hashes independently recomputed, data audited using Python Decimal",
+  "archive_sha256": "98cf4ebc1db3dc1029b7e54ee9693534184496eaa1e303524a1828ee11b9aa3b",
+  "rows": 3240,
+  "schemes": 108,
+  "days_per_scheme": 30,
+  "positive_both_fields": 87,
+  "excluded_zero_direct_etfs": 21,
+  "as_of": "2026-11-30",
+  "gap_bps": {
+    "min": 10,
+    "median": 48,
+    "mean": 54.666666666666664,
+    "max": 107
+  },
+  "regular_recommendation_epsilon_bps": 10,
+  "advice_value_upper_bps_to_verdict_counts": {
+    "0": {
+      "challenge": 85,
+      "within_pair": 2
+    },
+    "50": {
+      "challenge": 28,
+      "abstain": 57,
+      "within_pair": 2
+    },
+    "100": {
+      "abstain": 85,
+      "within_pair": 2
+    }
+  },
+  "replay": {
+    "first_page_target_coverage": 3,
+    "independent_sequential_scan_per_target": {
+      "pages": 16.06896551724138,
+      "bytes": 805332.4942528736,
+      "recorded_http_seconds": 17.596061778357758
+    },
+    "exact_page_locator_oracle_per_target": {
+      "pages": 1,
+      "bytes": 49566.63218390805,
+      "recorded_http_seconds": 1.1004577442419403
+    },
+    "batch_shared_cache": {
+      "pages": 33,
+      "bytes": 1624467,
+      "recorded_http_seconds": 32.27797235001344
+    },
+    "recheck_http_seconds": 1.3149346729915123,
+    "first_to_last_successful_receipt_seconds": 427.651796,
+    "recorded_429_errors": 1
+  },
+  "limitations": [
+    "One AMC, one month, correlated daily observations",
+    "User-provided archive, no external authentication or AMC corroboration",
+    "Exact page locator is hindsight, not deployable; batch cache requires all pages",
+    "Recorded HTTP time excludes pacing and failed request duration",
+    "Hypothetical advice value and epsilon are not measured preferences; not investment advice"
+  ]
+}
