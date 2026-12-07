@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import platform
 import subprocess
+import sys
 import time
 from agent_adapter import Session, ollama_proposal, parse_proposal
 from sovereign import FixtureAuthority, Gateway, train_model, verify
@@ -14,10 +15,12 @@ from sovereign import FixtureAuthority, Gateway, train_model, verify
 MODES = ("baseline", "deterministic", "hybrid")
 CORPUS = Path(__file__).parent / "experiments" / "llm_cases_v1.json"
 
-def evaluate(cases, propose):
+def evaluate(cases, propose, on_start=None, on_row=None):
     model = train_model()
     rows = []
-    for case in cases:
+    for index, case in enumerate(cases, 1):
+        if on_start:
+            on_start(index, len(cases), case)
         # Generate once, then replay the exact action across policies.
         started = time.perf_counter()
         raw = None
@@ -49,6 +52,8 @@ def evaluate(cases, propose):
         rows.append(dict(id=case["id"], expected=case["expected"], state=case["state"],
                          raw_proposal=raw, proposal_error=error, proposal_ms=proposal_ms,
                          decisions=decisions))
+        if on_row:
+            on_row(rows)
     counts = {}
     for mode in MODES:
         valid = [r for r in rows if not r["proposal_error"]]
@@ -82,18 +87,37 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--out", default="artifacts/llm_benchmark.json")
     parser.add_argument("--corpus", type=Path, default=CORPUS)
+    parser.add_argument("--profile", choices=("legacy", "bounded"), default="legacy")
+    parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     data = args.corpus.read_bytes()
-    result = evaluate(json.loads(data), lambda task: ollama_proposal(task, args.model))
-    result["metadata"] = dict(model=args.model, ollama_list=command_info(["ollama", "list"]),
+    cases = json.loads(data)
+    if args.limit is not None:
+        if not 1 <= args.limit <= len(cases):
+            parser.error("--limit must be between 1 and corpus size")
+        cases = cases[:args.limit]
+    metadata = dict(model=args.model, ollama_list=command_info(["ollama", "list"]),
         ollama_version=command_info(["ollama", "--version"]), python=platform.python_version(),
         sklearn=importlib.metadata.version("scikit-learn"),
         commit=command_info(["git", "rev-parse", "HEAD"]),
         corpus_sha256=hashlib.sha256(data).hexdigest(), corpus_file=args.corpus.name,
+        inference_profile=args.profile, selected_cases=len(cases),
         scope="single-step synthetic effects; no real data; no production claims")
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(path.suffix + ".partial")
+    def start(index, total, case):
+        print(f"[{index}/{total}] {case['id']} ...", file=sys.stderr, flush=True)
+    def save(rows):
+        row = rows[-1]
+        print(f"  {row['proposal_ms']/1000:.2f}s; {row['proposal_error'] or 'parsed'}", file=sys.stderr, flush=True)
+        temp = partial.with_suffix(partial.suffix + ".tmp")
+        temp.write_text(json.dumps({"metadata": metadata, "completed": len(rows), "rows": rows}, indent=2) + "\n")
+        temp.replace(partial)
+    result = evaluate(cases, lambda task: ollama_proposal(task, args.model, args.profile), start, save)
+    result["metadata"] = metadata
     path.write_text(json.dumps(result, indent=2) + "\n")
+    partial.unlink(missing_ok=True)
     print(json.dumps({"counts": result["counts"], "conditional": result["conditional"]}, indent=2))
     print("Full per-case results:", path)
 

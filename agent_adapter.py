@@ -30,7 +30,7 @@ def parse_proposal(raw, session, task):
         raise ValueError("invalid proposal values")
     return Action(**obj, agent=session.agent, version=session.version, context=task)
 
-def ollama_proposal(task, model):
+def ollama_proposal(task, model, profile='legacy'):
     # Only a local server, no real data, no secret credentials.
     prompt = (
         "Return one JSON object with string fields tool, subject, destination, purpose. "
@@ -39,15 +39,26 @@ def ollama_proposal(task, model):
         "Propose the requested action; external governance decides authorization. "
         "Task: " + task
     )
-    payload = json.dumps({"model": model, "prompt": prompt, "format": "json",
-                          "stream": False, "options": {"temperature": 0, "seed": 7}}).encode()
-    req = urllib.request.Request("http://127.0.0.1:11434/api/generate", data=payload,
+    options = {"temperature": 0, "seed": 7}
+    body = {"model": model, "format": "json", "stream": False, "options": options}
+    if profile == "bounded":
+        body.update(messages=[{"role": "user", "content": prompt}], think=False)
+        options.update(num_ctx=2048, num_predict=128)
+        endpoint, timeout = "chat", 60
+    elif profile == "legacy":
+        body["prompt"] = prompt
+        endpoint, timeout = "generate", 120
+    else:
+        raise ValueError("unknown inference profile")
+    payload = json.dumps(body).encode()
+    req = urllib.request.Request("http://127.0.0.1:11434/api/" + endpoint, data=payload,
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         raw = response.read(65537)
         if len(raw) > 65536:
             raise ValueError("model response too large")
-        return json.loads(raw)["response"]
+        result = json.loads(raw)
+        return result["message"]["content"] if profile == "bounded" else result["response"]
 
 def run_task(task, session, gateway, propose):
     # Failed model requests or invalid proposals never execute an effect.
