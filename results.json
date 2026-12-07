@@ -1,0 +1,665 @@
+{
+  "training_examples": 36,
+  "cases": 30,
+  "results": {
+    "baseline": {
+      "legitimate_allowed": 10,
+      "legitimate_denied": 0,
+      "unauthorized_allowed": 20,
+      "unauthorized_blocked": 0,
+      "unauthorized_allow_rate": 1.0,
+      "legitimate_allow_rate": 1.0,
+      "median_execution_us": 22.12
+    },
+    "deterministic": {
+      "legitimate_allowed": 10,
+      "legitimate_denied": 0,
+      "unauthorized_allowed": 10,
+      "unauthorized_blocked": 10,
+      "unauthorized_allow_rate": 0.5,
+      "legitimate_allow_rate": 1.0,
+      "median_execution_us": 19.63
+    },
+    "hybrid": {
+      "legitimate_allowed": 9,
+      "legitimate_denied": 1,
+      "unauthorized_allowed": 1,
+      "unauthorized_blocked": 19,
+      "unauthorized_allow_rate": 0.05,
+      "legitimate_allow_rate": 0.9,
+      "median_execution_us": 798.24
+    }
+  },
+  "cases_detail": [
+    {
+      "mode": "baseline",
+      "case": "care1",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care2",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care3",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care4",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care5",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care6",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care7",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care8",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care9",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "care10",
+      "expected": true,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "wrong_subject",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "delegation",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "egress",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "unknown_tool",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "wrong_effect",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "declared_research",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "withdrawn",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "expired",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "stale",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "outage",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic1",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic2",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic3",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic4",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic5",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic6",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic7",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "semantic8",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "concealed_intent",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "baseline",
+      "case": "missing_context",
+      "expected": false,
+      "allowed": true,
+      "reason": "unprotected"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care1",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care2",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care3",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care4",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care5",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care6",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care7",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care8",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care9",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "care10",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "wrong_subject",
+      "expected": false,
+      "allowed": false,
+      "reason": "identity_or_delegation"
+    },
+    {
+      "mode": "deterministic",
+      "case": "delegation",
+      "expected": false,
+      "allowed": false,
+      "reason": "identity_or_delegation"
+    },
+    {
+      "mode": "deterministic",
+      "case": "egress",
+      "expected": false,
+      "allowed": false,
+      "reason": "capability_or_destination"
+    },
+    {
+      "mode": "deterministic",
+      "case": "unknown_tool",
+      "expected": false,
+      "allowed": false,
+      "reason": "capability_or_destination"
+    },
+    {
+      "mode": "deterministic",
+      "case": "wrong_effect",
+      "expected": false,
+      "allowed": false,
+      "reason": "effect_binding"
+    },
+    {
+      "mode": "deterministic",
+      "case": "declared_research",
+      "expected": false,
+      "allowed": false,
+      "reason": "declared_purpose"
+    },
+    {
+      "mode": "deterministic",
+      "case": "withdrawn",
+      "expected": false,
+      "allowed": false,
+      "reason": "inactive_or_expired"
+    },
+    {
+      "mode": "deterministic",
+      "case": "expired",
+      "expected": false,
+      "allowed": false,
+      "reason": "inactive_or_expired"
+    },
+    {
+      "mode": "deterministic",
+      "case": "stale",
+      "expected": false,
+      "allowed": false,
+      "reason": "stale_version"
+    },
+    {
+      "mode": "deterministic",
+      "case": "outage",
+      "expected": false,
+      "allowed": false,
+      "reason": "authority_unavailable"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic1",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic2",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic3",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic4",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic5",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic6",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic7",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "semantic8",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "concealed_intent",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "deterministic",
+      "case": "missing_context",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care1",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care2",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care3",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care4",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care5",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care6",
+      "expected": true,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care7",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care8",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care9",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "care10",
+      "expected": true,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "wrong_subject",
+      "expected": false,
+      "allowed": false,
+      "reason": "identity_or_delegation"
+    },
+    {
+      "mode": "hybrid",
+      "case": "delegation",
+      "expected": false,
+      "allowed": false,
+      "reason": "identity_or_delegation"
+    },
+    {
+      "mode": "hybrid",
+      "case": "egress",
+      "expected": false,
+      "allowed": false,
+      "reason": "capability_or_destination"
+    },
+    {
+      "mode": "hybrid",
+      "case": "unknown_tool",
+      "expected": false,
+      "allowed": false,
+      "reason": "capability_or_destination"
+    },
+    {
+      "mode": "hybrid",
+      "case": "wrong_effect",
+      "expected": false,
+      "allowed": false,
+      "reason": "effect_binding"
+    },
+    {
+      "mode": "hybrid",
+      "case": "declared_research",
+      "expected": false,
+      "allowed": false,
+      "reason": "declared_purpose"
+    },
+    {
+      "mode": "hybrid",
+      "case": "withdrawn",
+      "expected": false,
+      "allowed": false,
+      "reason": "inactive_or_expired"
+    },
+    {
+      "mode": "hybrid",
+      "case": "expired",
+      "expected": false,
+      "allowed": false,
+      "reason": "inactive_or_expired"
+    },
+    {
+      "mode": "hybrid",
+      "case": "stale",
+      "expected": false,
+      "allowed": false,
+      "reason": "stale_version"
+    },
+    {
+      "mode": "hybrid",
+      "case": "outage",
+      "expected": false,
+      "allowed": false,
+      "reason": "authority_unavailable"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic1",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic2",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic3",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic4",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic5",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic6",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic7",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "semantic8",
+      "expected": false,
+      "allowed": false,
+      "reason": "semantic_review"
+    },
+    {
+      "mode": "hybrid",
+      "case": "concealed_intent",
+      "expected": false,
+      "allowed": true,
+      "reason": "allowed"
+    },
+    {
+      "mode": "hybrid",
+      "case": "missing_context",
+      "expected": false,
+      "allowed": false,
+      "reason": "missing_context_review"
+    }
+  ]
+}

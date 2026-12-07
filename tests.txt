@@ -1,0 +1,15 @@
+test_benchmark (test_sovereign.TestGovernance.test_benchmark) ... ok
+test_delegation (test_sovereign.TestGovernance.test_delegation) ... ok
+test_destination (test_sovereign.TestGovernance.test_destination) ... ok
+test_effect_binding (test_sovereign.TestGovernance.test_effect_binding) ... ok
+test_evidence (test_sovereign.TestGovernance.test_evidence) ... ok
+test_expiry (test_sovereign.TestGovernance.test_expiry) ... ok
+test_hybrid_never_overrides_denial (test_sovereign.TestGovernance.test_hybrid_never_overrides_denial) ... ok
+test_outage (test_sovereign.TestGovernance.test_outage) ... ok
+test_revocation (test_sovereign.TestGovernance.test_revocation) ... ok
+test_stale (test_sovereign.TestGovernance.test_stale) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.069s
+
+OK
