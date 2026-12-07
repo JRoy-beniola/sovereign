@@ -5,3 +5,6 @@ __pycache__/
 .env.*
 *.pem
 *.key
+*:Zone.Identifier
+.pytest_cache/
+artifacts/
