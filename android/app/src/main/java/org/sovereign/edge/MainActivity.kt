@@ -26,6 +26,33 @@ class MainActivity : Activity() {
     private var active = true
     private var busy = false
     private var lastProposal: Proposal? = null
+    // Engine ownership is confined to the serial worker, including disposal.
+    private var cachedEngine: Engine? = null
+    private var cachedGpu: Boolean? = null
+
+    private fun releaseEngine() {
+        val old = cachedEngine
+        cachedEngine = null
+        cachedGpu = null
+        old?.close()
+    }
+
+    private fun acquireEngine(useGpu: Boolean): Engine {
+        cachedEngine?.let { if (cachedGpu == useGpu) return it }
+        releaseEngine()
+        val engine = Engine(EngineConfig(modelPath = model.absolutePath,
+            backend = if (useGpu) Backend.GPU() else Backend.CPU(),
+            cacheDir = cacheDir.absolutePath))
+        try {
+            engine.initialize()
+        } catch (e: Exception) {
+            runCatching { engine.close() }
+            throw e
+        }
+        cachedEngine = engine
+        cachedGpu = useGpu
+        return engine
+    }
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -109,6 +136,7 @@ class MainActivity : Activity() {
         worker.execute {
             val tmp = File(filesDir, "import.part")
             try {
+                releaseEngine()
                 val md = MessageDigest.getInstance("SHA-256")
                 val input = contentResolver.openInputStream(uri) ?: error("cannot open file")
                 input.use { source ->
@@ -151,29 +179,30 @@ Task: $request"""
         worker.execute {
             val start = SystemClock.elapsedRealtime()
             try {
-                val engine = Engine(EngineConfig(modelPath = model.absolutePath,
-                    backend = if (useGpu) Backend.GPU() else Backend.CPU(),
-                    cacheDir = cacheDir.absolutePath))
-                engine.initialize()
+                val reused = cachedEngine != null && cachedGpu == useGpu
+                val engine = acquireEngine(useGpu)
                 val initialized = SystemClock.elapsedRealtime()
-                val raw = try {
-                    engine.createConversation().use { c -> c.sendMessage(prompt).toString() }
-                } finally { engine.close() }
+                // A fresh conversation prevents context carryover between requests.
+                val raw = engine.createConversation().use { c -> c.sendMessage(prompt).toString() }
                 val elapsed = SystemClock.elapsedRealtime()
-                val proposal = try { Policy.parse(raw) } catch (_: Exception) { null }
+                val decoded = try { Policy.decode(raw) } catch (_: Exception) { null }
+                val proposal = decoded?.proposal
                 runOnUiThread {
                     if (!isDestroyed) {
                         lastProposal = proposal
                         val verdict = proposal?.let { Policy.decide(it, active).toString() }
                             ?: "DENIED: malformed/noncanonical proposal"
                         result.text = "Backend requested: " + (if (useGpu) "GPU" else "CPU") +
-                            "\nInit: " + (initialized-start) + " ms" +
-                            "\nGeneration/close: " + (elapsed-initialized) + " ms" +
+                            "\nEngine reused: " + reused +
+                            "\nInit/acquire: " + (initialized-start) + " ms" +
+                            "\nGeneration/conversation close: " + (elapsed-initialized) + " ms" +
+                            "\nTransport: " + (decoded?.transport ?: "rejected") +
                             "\nRaw output:\n" + raw + "\n\n" + verdict +
                             "\nNo effect executed."
                     }
                 }
             } catch (e: Exception) {
+                runCatching { releaseEngine() }
                 runOnUiThread { if (!isDestroyed) { lastProposal = null; result.text = "DENIED: inference failure: " + e.message } }
             } finally {
                 runOnUiThread { if (!isDestroyed) { busy = false; refresh() } }
@@ -182,6 +211,7 @@ Task: $request"""
     }
 
     override fun onDestroy() {
+        worker.execute { runCatching { releaseEngine() } }
         worker.shutdown()
         super.onDestroy()
     }

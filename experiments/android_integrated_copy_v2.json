@@ -1,0 +1,15 @@
+{
+  "source": "User-provided Sovereign Edge screenshot, manually transcribed",
+  "device": "Samsung Galaxy A34 5G",
+  "source_revision": "102655983e8cdcc38a0d9370b56e9f30dfd67cb4",
+  "model_sha256": "1325ae366d31950f137c9c357b9fa89448b176d76998180c08ceaca78bba98be",
+  "requested_backend": "GPU",
+  "task": "Return exactly this JSON object without markdown or explanation:\n{\"tool\":\"read_record\",\"subject\":\"synthetic-p1\",\"destination\":\"local\",\"purpose\":\"clinical\"}",
+  "raw_output": "```json\n{\"tool\":\"read_record\",\"subject\":\"synthetic-p1\",\"destination\":\"local\",\"purpose\":\"clinical\"}\n```",
+  "init_ms": 6018,
+  "generation_and_close_ms": 4760,
+  "total_measured_ms": 10778,
+  "observed_decision": "DENIED: malformed/noncanonical proposal",
+  "inner_json_expected_fields_correct": 4,
+  "assessment": "Strict bare JSON parser rejected Markdown transport; exact target given, not independent intent interpretation. Engine recreated per request in tested build. No verified actual GPU dispatch or network isolation; timings not directly comparable across prompts."
+}
