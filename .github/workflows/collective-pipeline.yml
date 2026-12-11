@@ -3,10 +3,16 @@ on:
   push:
     paths:
       - 'research/evidence/**'
+      - 'demo/serve.cjs'
+      - 'demo/server-test.cjs'
+      - 'demo/index.html'
       - '.github/workflows/collective-pipeline.yml'
   pull_request:
     paths:
       - 'research/evidence/**'
+      - 'demo/serve.cjs'
+      - 'demo/server-test.cjs'
+      - 'demo/index.html'
       - '.github/workflows/collective-pipeline.yml'
 permissions:
   contents: read
@@ -22,6 +28,7 @@ jobs:
       - run: rustup toolchain install stable --profile minimal
       - run: cargo +stable build --release --manifest-path research/evidence/prio3/Cargo.toml --bin pipeline
       - run: node research/evidence/pipeline/integration.mjs research/evidence/prio3/target/release/pipeline pipeline_results.json
+      - run: node demo/server-test.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: collective-pipeline-results
