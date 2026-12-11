@@ -17,8 +17,9 @@ const scope="synthetic:example-insurer:purpose:epoch-1",N=12,threshold=2,f=1,min
 const ids=Array.from({length:N},(_,i)=>"fixture-"+i);
 const {publicKey,privateKey}=await generateScopeKey(),iss=issuer(ids,blindSigner(privateKey)),verify=tokenVerifier(publicKey,scope);
 const states=[new Map(),new Map()];let frozen=false,invalid=false,released=false,checks=0;
-const check=(v,n)=>{assert.ok(v,n);checks++};
-async function rejects(fn,n){await assert.rejects(fn);checks++;}
+const verbose=process.env.SOVEREIGN_TRACE==="1";
+const check=(v,n)=>{assert.ok(v,n);checks++;if(verbose)console.log("  PASS "+n)};
+async function rejects(fn,n){await assert.rejects(fn);checks++;if(verbose)console.log("  REJECTED as expected: "+n)}
 function envelope(root,report){
  return ["prio3-report-v1",hash([scope,root,report.nonce,report.public]),...report.shares.map((v,i)=>hash([scope,root,i,v]))];
 }
@@ -61,9 +62,11 @@ function freezeAndAggregate(){
   lower:cert.lower,upper:cert.upper,threshold,f,decision:cert.decision}};
 }
 async function enroll(id){const c=await prepareCredential(publicKey,scope);return c.finalize(await iss.issue(id,c.request));}
+if(verbose)console.log("\n[1/5] Anonymous eligibility: issuing blind credentials to fictional subjects");
 const clients=[];for(let i=0;i<9;i++)clients.push(await enroll(ids[i]));
 await rejects(()=>enroll(ids[0]),"quota");
 await rejects(()=>enroll("ineligible"),"eligibility");
+if(verbose)console.log("\n[2/5] Local purpose comparison and Prio3 sharding");
 const bits=[1,1,1,0,1,1,1,1,0];
 const packets=bits.map((b,i)=>{
  const consent={recipient:"Example Clinic",purpose:"consultation",data:["lab summary"],expires:"2027-07-15T12:00:00Z"};
@@ -75,6 +78,7 @@ async function send(i,p=packets[i],sides=[0,1]){
  const c=clients[i],a=envelope(c.token.root,p),proof=await c.proof(a);
  return Promise.all(sides.map(side=>submit(side,c.token,a,{nonce:p.nonce,public:p.public,share:p.shares[side]},proof)));
 }
+if(verbose)console.log("\n[3/5] Signed submissions: replay, withdrawal, dropout, conflicts and tampering");
 for(const i of [0,1,2,3,4,5,7,8])check((await send(i)).every(v=>v==="accepted"),"signed report");
 check((await send(0)).every(v=>v==="duplicate"),"replay");
 check((await send(6,packets[6],[0]))[0]==="accepted","dropout");
@@ -87,7 +91,9 @@ await rejects(async()=>submit(0,c.token,a,packet,await c.proof(a)),"share tamper
 await rejects(async()=>submit(0,c.token,a,{nonce:p.nonce,public:p.public,share:p.shares[0]},await clients[1].proof(a)),"wrong holder");
 const badSig=Buffer.from(c.token.signature,"base64url");badSig[0]^=1;
 await rejects(async()=>submit(0,{...c.token,signature:badSig.toString("base64url")},a,{nonce:p.nonce,public:p.public,share:p.shares[0]},await c.proof(a)),"forged credential");
+if(verbose)console.log("\n[4/5] Freeze matched cohort; validate Prio3 reports and aggregate");
 const result=freezeAndAggregate();
+if(verbose)console.log("  Matched "+result.matched+"; verified "+result.accepted+"; rejected "+result.rejected+"; positive "+result.positive+"\n[5/5] Compute bounded certificate and disable further release");
 check(result.matched===6&&result.accepted===5&&result.rejected===1&&result.positive===3,"verified aggregate");
 check(result.certificate.unknown===7&&result.certificate.lower===2&&result.certificate.upper===11&&result.certificate.decision==="investigate","bounded certificate");
 check(states.every(s=>s.size===0),"share references cleared");
