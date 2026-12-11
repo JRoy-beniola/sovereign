@@ -25,7 +25,11 @@ jobs:
       - run: python3 research/evidence/amfi_snapshot.py --self-test
       - run: python3 research/evidence/paired_witness.py --self-test
       - run: node research/evidence/robust_evidence.cjs robust_evidence_results.json
+      - run: node research/evidence/collective_investigator.cjs collective_results.json
       - uses: actions/upload-artifact@v4
         with:
           name: steering-results
-          path: steering_results.json
+          path: |
+            steering_results.json
+            robust_evidence_results.json
+            collective_results.json

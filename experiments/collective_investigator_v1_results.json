@@ -1,0 +1,218 @@
+{
+  "model": "synthetic fixed roster; not real prevalence",
+  "threshold": 12,
+  "roots_per_bucket": 50,
+  "assumed_faulty_roots_per_bucket": 3,
+  "missing_probability_honest": 0.1,
+  "tests": {
+    "unit_checks": 16,
+    "exhaustive_certificate_cases": 103680
+  },
+  "scenarios": [
+    {
+      "attack": "none",
+      "cohorts": 50,
+      "roots_per_cohort": 1000,
+      "buckets": 1000,
+      "methods": {
+        "raw_count": {
+          "tp": 509,
+          "fp": 57,
+          "tn": 418,
+          "fn": 16,
+          "abstain": 0,
+          "abstain_positive": 0,
+          "precision": 0.8992932862190812,
+          "recall": 0.9695238095238096,
+          "coverage": 1
+        },
+        "deduplicated_count": {
+          "tp": 476,
+          "fp": 0,
+          "tn": 475,
+          "fn": 49,
+          "abstain": 0,
+          "abstain_positive": 0,
+          "precision": 1,
+          "recall": 0.9066666666666666,
+          "coverage": 1
+        },
+        "robust": {
+          "tp": 356,
+          "fp": 0,
+          "tn": 199,
+          "fn": 0,
+          "abstain": 445,
+          "abstain_positive": 169,
+          "precision": 1,
+          "recall": 0.6780952380952381,
+          "coverage": 0.555
+        }
+      },
+      "mean_early_queries": 43.925,
+      "full_queries": 50,
+      "mean_interval_width": 10.619,
+      "public_noise_simulation": [
+        {
+          "epsilon": 0.25,
+          "mean_absolute_noise": 3.594,
+          "threshold_disagreement": 0.153
+        },
+        {
+          "epsilon": 0.5,
+          "mean_absolute_noise": 1.811,
+          "threshold_disagreement": 0.072
+        },
+        {
+          "epsilon": 1,
+          "mean_absolute_noise": 0.913,
+          "threshold_disagreement": 0.045
+        },
+        {
+          "epsilon": 2,
+          "mean_absolute_noise": 0.436,
+          "threshold_disagreement": 0.015
+        }
+      ]
+    },
+    {
+      "attack": "inflate",
+      "cohorts": 50,
+      "roots_per_cohort": 1000,
+      "buckets": 1000,
+      "methods": {
+        "raw_count": {
+          "tp": 511,
+          "fp": 489,
+          "tn": 0,
+          "fn": 0,
+          "abstain": 0,
+          "abstain_positive": 0,
+          "precision": 0.511,
+          "recall": 1,
+          "coverage": 1
+        },
+        "deduplicated_count": {
+          "tp": 510,
+          "fp": 86,
+          "tn": 403,
+          "fn": 1,
+          "abstain": 0,
+          "abstain_positive": 0,
+          "precision": 0.8557046979865772,
+          "recall": 0.9980430528375733,
+          "coverage": 1
+        },
+        "robust": {
+          "tp": 449,
+          "fp": 0,
+          "tn": 78,
+          "fn": 0,
+          "abstain": 473,
+          "abstain_positive": 62,
+          "precision": 1,
+          "recall": 0.8786692759295499,
+          "coverage": 0.527
+        }
+      },
+      "mean_early_queries": 42.564,
+      "full_queries": 50,
+      "mean_interval_width": 10.628,
+      "public_noise_simulation": [
+        {
+          "epsilon": 0.25,
+          "mean_absolute_noise": 3.799,
+          "threshold_disagreement": 0.16
+        },
+        {
+          "epsilon": 0.5,
+          "mean_absolute_noise": 1.899,
+          "threshold_disagreement": 0.084
+        },
+        {
+          "epsilon": 1,
+          "mean_absolute_noise": 0.941,
+          "threshold_disagreement": 0.038
+        },
+        {
+          "epsilon": 2,
+          "mean_absolute_noise": 0.446,
+          "threshold_disagreement": 0.017
+        }
+      ]
+    },
+    {
+      "attack": "suppress",
+      "cohorts": 50,
+      "roots_per_cohort": 1000,
+      "buckets": 1000,
+      "methods": {
+        "raw_count": {
+          "tp": 423,
+          "fp": 9,
+          "tn": 493,
+          "fn": 75,
+          "abstain": 0,
+          "abstain_positive": 0,
+          "precision": 0.9791666666666666,
+          "recall": 0.8493975903614458,
+          "coverage": 1
+        },
+        "deduplicated_count": {
+          "tp": 353,
+          "fp": 0,
+          "tn": 502,
+          "fn": 145,
+          "abstain": 0,
+          "abstain_positive": 0,
+          "precision": 1,
+          "recall": 0.7088353413654619,
+          "coverage": 1
+        },
+        "robust": {
+          "tp": 276,
+          "fp": 0,
+          "tn": 326,
+          "fn": 0,
+          "abstain": 398,
+          "abstain_positive": 222,
+          "precision": 1,
+          "recall": 0.5542168674698795,
+          "coverage": 0.602
+        }
+      },
+      "mean_early_queries": 44.664,
+      "full_queries": 50,
+      "mean_interval_width": 9.869,
+      "public_noise_simulation": [
+        {
+          "epsilon": 0.25,
+          "mean_absolute_noise": 3.298,
+          "threshold_disagreement": 0.123
+        },
+        {
+          "epsilon": 0.5,
+          "mean_absolute_noise": 1.667,
+          "threshold_disagreement": 0.059
+        },
+        {
+          "epsilon": 1,
+          "mean_absolute_noise": 0.838,
+          "threshold_disagreement": 0.033
+        },
+        {
+          "epsilon": 2,
+          "mean_absolute_noise": 0.397,
+          "threshold_disagreement": 0.021
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Roster and root assignment are trusted, not authenticated in this prototype.",
+    "No actual disclosure or legal violation established.",
+    "Opt-out is unknown, not negative.",
+    "Public noise simulation uses deterministic PRNG, not deployment-grade randomness.",
+    "No secure aggregation, DP composition accounting, identity verification, or external evidence acquisition."
+  ]
+}
