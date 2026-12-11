@@ -1,0 +1,5 @@
+{
+  "logic_checks": 20,
+  "crypto_integration": "not executed in authoring environment",
+  "verification": "stub cryptographic checks; actual collective certificate"
+}

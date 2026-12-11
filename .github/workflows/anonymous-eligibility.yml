@@ -1,0 +1,28 @@
+name: Anonymous eligibility research test
+on:
+  push:
+    paths:
+      - 'research/evidence/credentials/**'
+      - 'research/evidence/collective_investigator.cjs'
+      - '.github/workflows/anonymous-eligibility.yml'
+  pull_request:
+    paths:
+      - 'research/evidence/credentials/**'
+      - 'research/evidence/collective_investigator.cjs'
+      - '.github/workflows/anonymous-eligibility.yml'
+permissions:
+  contents: read
+jobs:
+  credentials:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix research/evidence/credentials --ignore-scripts --no-audit --no-fund
+      - run: node research/evidence/credentials/integration_test.mjs credential_results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: credential-results
+          path: credential_results.json
