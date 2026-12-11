@@ -10,3 +10,5 @@ assert.equal(run('inspect(fixture.consent,{...fixture.event,recipient:fixture.co
 assert.equal(run('inspect(fixture.consent,{...fixture.event,at:fixture.consent.expires}).reasons.some(x=>x.includes("expiry"))'),true);
 assert.equal(run('dossier(fixture.consent,fixture.event).synthetic'),true);
 console.log("5 fixture assertions passed");
+
+console.log(run("verify()")+" state assertions passed");
