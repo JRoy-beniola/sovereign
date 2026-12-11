@@ -27,7 +27,7 @@ export function tokenVerifier(publicKey,scope){return async token=>{
   const prepared=dec(token.prepared),expected=message(scope,token.root);
   // RFC 9474 PrepareRandomize prepends 32 random bytes.
   if(prepared.length!==expected.length+32||!prepared.subarray(32).equals(Buffer.from(expected)))return false;
-  return await suite.verify(publicKey,dec(token.signature),prepared);
+  return await suite.verify(publicKey,Uint8Array.from(dec(token.signature)),Uint8Array.from(prepared));
  }catch{return false;}
 };}
 export async function verifyAction(root,scope,action,proof){
