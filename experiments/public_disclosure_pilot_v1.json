@@ -1,0 +1,120 @@
+{
+  "observed_on": "2026-12-11",
+  "method": "Manual review of rendered public web text via search/open; no raw HTML archival or app traffic analysis. Dates on listings are app update dates, not verified label revision dates.",
+  "comparison_rule": {
+    "url": "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en-IN",
+    "summary": "Play excludes qualifying processors acting on developer instructions, legal transfers, specific expected user-initiated transfers or qualifying prominent disclosure and consent, and fully anonymous data from sharing declarations. Policy coverage and terminology may differ."
+  },
+  "cases": [
+    {
+      "id": "PUBLIC-001",
+      "institution": "PhonePe",
+      "package": "com.phonepe.app",
+      "selection": "purposive candidate",
+      "sources": [
+        {
+          "channel": "Google Play listing",
+          "publisher": "developer declaration hosted by Google",
+          "root": "phonepe",
+          "url": "https://play.google.com/store/apps/details?gl=IN&id=com.phonepe.app",
+          "displayed_app_update": "2026-11-20",
+          "locator": "Data safety",
+          "excerpt": "No data shared with third parties"
+        },
+        {
+          "channel": "privacy policy",
+          "publisher": "PhonePe",
+          "root": "phonepe",
+          "url": "https://www.phonepe.com/privacy-policy/",
+          "document_update": "2026-05-15",
+          "locator": "Information Sharing and Disclosures",
+          "summary": "Policy permits disclosures to business partners, service providers and financial institutions, including lending and marketing-related purposes; broader platform and group scope."
+        }
+      ],
+      "assessment": "unresolved_disclosure_tension",
+      "missing": [
+        "matched app flow and version",
+        "recipient role and independent use",
+        "whether transfer actually occurred",
+        "whether user initiation or prominent consent applies",
+        "app-specific applicability"
+      ],
+      "next_query": "Which recipients of app-derived personal data act independently rather than on PhonePe's instructions, for what purposes and under which Play disclosure exception, if any?"
+    },
+    {
+      "id": "PUBLIC-002",
+      "institution": "Paytm",
+      "package": "net.one97.paytm",
+      "selection": "purposive candidate",
+      "sources": [
+        {
+          "channel": "Google Play listing",
+          "publisher": "developer declaration hosted by Google",
+          "root": "paytm",
+          "url": "https://play.google.com/store/apps/details?id=net.one97.paytm",
+          "displayed_app_update": "2026-11-22",
+          "locator": "Data safety",
+          "excerpt": "No data shared with third parties"
+        },
+        {
+          "channel": "privacy statement",
+          "publisher": "Paytm",
+          "root": "paytm",
+          "url": "https://paytm.com/company/privacy-policy",
+          "document_update": "2026-11-25",
+          "locator": "Section 7 and definitions",
+          "summary": "Describes disclosures to service providers, subsidiaries, affiliates and business partners for services, operations and compliance; defines third parties as processors on behalf of Paytm."
+        },
+        {
+          "channel": "terms",
+          "publisher": "Paytm",
+          "root": "paytm",
+          "url": "https://paytm.com/company/terms-and-conditions",
+          "locator": "SMS/e-mail alert/push notification service provisions",
+          "summary": "Terms describe authorisation to disclose name and mobile number to third parties or service providers for marketing and promotion; actual recipient role, app-flow applicability and separate consent unknown."
+        }
+      ],
+      "assessment": "unresolved_disclosure_tension",
+      "missing": [
+        "matched version/time window",
+        "recipient role and independent use",
+        "actual transfer versus contractual permission",
+        "prominent consent or user-initiated transfer",
+        "whether current terms apply to sampled app flow"
+      ],
+      "next_query": "Does the marketing authorisation cover app-originated transfers to independent recipients, and if so are those transfers exempt from Play disclosure under a specific consent or other exception?"
+    }
+  ],
+  "findings": {
+    "candidate_cases": 2,
+    "unresolved": 2,
+    "confirmed_violations": 0,
+    "confirmed_transfers": 0,
+    "independent_corroboration": 0
+  },
+  "limits": [
+    "Purposive sample selected for disclosure tension; no prevalence estimate.",
+    "Public documents by the same institution do not create multiple independent sources.",
+    "No preserved raw snapshots, authenticated consent receipts, individual records, or measured transfers.",
+    "No legal conclusion, no contacted institutions, no collective citizen evidence."
+  ],
+  "related_work": [
+    {
+      "url": "https://www.mozillafoundation.org/en/blog/mozilla-study-data-privacy-labels-for-most-top-apps-in-google-play-store-are-false-or-misleading/",
+      "date": "2023-02-23",
+      "summary": "Mozilla compared 40 popular apps and reported discrepancies in nearly 80% of reviewed apps; disclosure comparison is established prior work."
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/abstract/document/10629034",
+      "summary": "2024 measurement study of privacy implications of popular apps in India."
+    },
+    {
+      "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/khandelwal",
+      "summary": "Large-scale measurement of Play Data Safety disclosures and developer experience."
+    },
+    {
+      "url": "https://arxiv.org/abs/2607.14442",
+      "summary": "2026 disclosure alignment study on 6051 apps; automated policy-label comparison not a novelty claim."
+    }
+  ]
+}

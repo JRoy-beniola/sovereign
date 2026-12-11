@@ -1,0 +1,20 @@
+# Public disclosure investigation pilot — 11 December 2026
+
+## Empirical question
+Can a citizen-facing verifier distinguish an apparent contradiction between institutional public claims from a demonstrable discrepancy under a specific disclosure regime, identify the missing evidence and request only that evidence?
+
+Two purposively selected Indian payment apps, PhonePe and Paytm, were reviewed using their public Google Play labels and official privacy documents (see experiments/public_disclosure_pilot_v1.json). Both labels deny third-party sharing while their broader documentation describes permitted disclosures. Neither is a confirmed violation or proof of actual data sharing. The app listing update date is not a label revision timestamp. The policies' scopes and the definitions of third-party sharing differ, and Google explicitly exempts some transfers. The same developer's documents share a provenance root; Google hosting them does not create independent confirmation.
+
+## Evidence acquisition ladder
+1. Preserve dated source snapshots with URLs and hashes, plus app package/build, region and exact workflow. The pilot currently records manually reviewed excerpts/summaries only, not raw archived bytes.
+2. Resolve whether the relevant clause applies to that app flow and time; classify recipient role, actual data categories and purposes, and possible exceptions under the platform's rules. Unknown means unknown, not negative or positive.
+3. With informed opt-in from adult participants, request their own relevant consent notices and institutional replies. Prefer redacted extracts and local examination; never ask for payment credentials, identity documents, account numbers, transaction histories, OTPs or unrelated data. Do not induce borrowing, create accounts, or perform transactions for research. Obtain ethics/privacy review before enrolling research participants. Participation and withdrawal are voluntary. No actual outreach conducted.
+4. Ask institution for clarification of scope and applicable disclosure exceptions. A statement by the same institution is evidence but not independent corroboration. Seek independently observed evidence where lawful, proportionate and consented; do not intercept others' traffic or bypass app security.
+5. Record competing explanations, uncertainty and missing coverage. Issue a public-document finding only when terms, scope and timing are aligned; actual processing requires separate evidence. Any regulatory or legal assessment requires current applicable rules and qualified review.
+6. If multiple genuinely eligible citizens later choose to contribute local bounded indicators, apply collective verification. Never treat multiple copies of the same public policy as multiple citizen observations. The current cryptographic pipeline is a synthetic in-process test, not a deployable service.
+
+## Positioning
+Mozilla's 2023 See No Evil work already demonstrated disclosure-label mismatches. Academic work has measured disclosure consistency and app behavior, including Indian apps. The proposed contribution is not another classifier or assertion that we invented blind signatures, Prio3, or robust bounds. The research hypothesis is that a citizen-controlled, provenance-aware workflow combining selective evidence acquisition, explicit abstention and voluntary bounded collective evidence can improve the defensibility and usability of investigations without creating a centralized sensitive-data repository. Comparative evaluation and external validation are needed.
+
+## Next gate
+Archive reproducible sources, independently double-code claims and scope/exception applicability, include randomly selected cases and agreement controls, define predeclared evaluation outcomes and obtain voluntary user feedback on intelligibility and utility. No prevalence estimate, verified unlawful transfer or live collective investigation from this pilot. The existing synthetic end-to-end pipeline has passed CI; see experiment results and workflow run. No UI changes.

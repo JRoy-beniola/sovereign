@@ -1,0 +1,26 @@
+{
+  "source_run": "https://github.com/JRoy-beniola/sovereign/actions/runs/48747459145",
+  "checks": 32,
+  "scenario": "synthetic purpose discrepancy, one malformed report, one withdrawal, one dropout, one conflicting report, three unredeemed slots",
+  "matched": 6,
+  "accepted": 5,
+  "positive": 3,
+  "rejected": 1,
+  "certificate": {
+    "eligible_roots": 12,
+    "positive": 3,
+    "unknown": 7,
+    "lower": 2,
+    "upper": 11,
+    "threshold": 2,
+    "f": 1,
+    "decision": "investigate"
+  },
+  "caveats": [
+    "single-machine integration harness, both shares visible to test driver",
+    "eligibility not real identity or independent provenance",
+    "no network, persistent replay ledger, secure deletion, or public release",
+    "valid bits are not proof of factual allegations",
+    "threshold and fault budget stipulated"
+  ]
+}
