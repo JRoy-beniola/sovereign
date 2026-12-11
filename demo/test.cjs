@@ -25,3 +25,10 @@ for(let p=0;p<=12;p++)for(let m=0;p+m<=12;m++)for(let k=1;k<=12;k++)for(let f=0;
 assert.equal(run('publicDossier("PUBLIC-001",[0]).confirmed_violations'),0);
 assert.equal(run('publicDossier("PUBLIC-002",[0,1,2]).assessment'),"unresolved_disclosure_tension");
 console.log(checks+" hypothetical certificate parity checks and public dossier checks passed");
+
+assert.deepEqual(JSON.parse(run("JSON.stringify(acquisitionGuide)")),JSON.parse(fs.readFileSync(__dirname+"/../experiments/acquisition_routes_v1.json","utf8")));
+assert.equal(run('assessAcquired(newAcquisition().comparison).status'),"not_assessed");
+assert.equal(run('assessAcquired({linked:"yes",event:"request",purpose:"different"}).status'),"reported_scope_difference");
+assert.equal(run('assessAcquired({linked:"no",event:"transfer",purpose:"different"}).status'),"not_assessed");
+assert.equal(run('acquisitionDossier(newAcquisition()).authenticated'),false);
+console.log("Acquisition guide and conservative assessment checks passed");
