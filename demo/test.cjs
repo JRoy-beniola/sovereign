@@ -12,3 +12,16 @@ assert.equal(run('dossier(fixture.consent,fixture.event).synthetic'),true);
 console.log("5 fixture assertions passed");
 
 console.log(run("verify()")+" state assertions passed");
+
+const core=require("../research/evidence/collective_investigator.cjs");
+const pilot=JSON.parse(fs.readFileSync(__dirname+"/../experiments/public_disclosure_pilot_v1.json","utf8"));
+assert.deepEqual(JSON.parse(run("JSON.stringify(publicPilot)")),pilot);
+assert.equal(run("certificate.toString()"),core.certificate.toString());
+let checks=0;
+for(let p=0;p<=12;p++)for(let m=0;p+m<=12;m++)for(let k=1;k<=12;k++)for(let f=0;f<=12;f++){
+ const roster=Array.from({length:12},(_,i)=>"slot-"+i),reports=roster.slice(0,12-m).map((root,i)=>({root,bit:Number(i<p)}));
+ assert.deepEqual(JSON.parse(run("JSON.stringify(hypothetical("+[p,m,k,f].join(",")+"))")),core.certificate(roster,reports,k,f));checks++;
+}
+assert.equal(run('publicDossier("PUBLIC-001",[0]).confirmed_violations'),0);
+assert.equal(run('publicDossier("PUBLIC-002",[0,1,2]).assessment'),"unresolved_disclosure_tension");
+console.log(checks+" hypothetical certificate parity checks and public dossier checks passed");
