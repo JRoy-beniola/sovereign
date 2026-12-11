@@ -55,25 +55,27 @@ function fixture(bit,category){
  return [c,e];
 }
 function cohort(seed,attack){
- const rng=rngFactory(seed),groups=[];
+ const groups=[];
  for(let j=0;j<20;j++){
+  const truthRng=rngFactory(seed+Math.imul(j+1,2654435761)),rng=rngFactory(seed^Math.imul(j+1,2246822519)),attackRng=rngFactory(seed^Math.imul(j+1,3266489917)),orderRng=rngFactory(seed^Math.imul(j+1,668265263));
   const category=CATEGORIES[j%4],roster=Array.from({length:50},(_,i)=>"g"+j+"-r"+i),rate=[.05,.18,.30,.55][(j+Math.floor(j/4))%4];
-  const truth=new Map(roster.map(root=>{const [c,e]=fixture(Number(rng()<rate),category);return [root,localIndicator(c,e,category)];}));
+  const truth=new Map(roster.map(root=>{const [c,e]=fixture(Number(truthRng()<rate),category);return [root,localIndicator(c,e,category)];}));
   const actual=[...truth.values()].reduce((a,b)=>a+b,0),threshold=12,f=3;
-  const bad=attack==="none"?[]:shuffle(roster.filter(r=>truth.get(r)===(attack==="inflate"?0:1)),rng).slice(0,f);
+  const bad=attack==="none"?[]:shuffle(roster.filter(r=>truth.get(r)===(attack==="inflate"?0:1)),attackRng).slice(0,f);
   const bundles=new Map();
   for(const root of roster){
+   const missing=rng()<.10,ordinaryCopies=rng()<.12?3:1;
    if(bad.includes(root)){
-    const bit=1-truth.get(root),copies=8+Math.floor(rng()*13);
+    const bit=1-truth.get(root),copies=8+Math.floor(attackRng()*13);
     bundles.set(root,Array.from({length:copies},()=>({root,bit})));
-   }else if(rng()<.10)bundles.set(root,[]);
+   }else if(missing)bundles.set(root,[]);
    else{
-    const bit=truth.get(root),copies=rng()<.12?3:1;
+    const bit=truth.get(root),copies=ordinaryCopies;
     bundles.set(root,Array.from({length:copies},()=>({root,bit})));
    }
   }
   const reports=[...bundles.values()].flat(),cert=certificate(roster,reports,threshold,f);
-  const early=acquire(shuffle(roster,rng),bundles,threshold,f);
+  const early=acquire(shuffle(roster,orderRng),bundles,threshold,f);
   if(early.cert.decision!==cert.decision||actual<cert.lower||actual>cert.upper)throw Error("soundness/early stop invariant");
   groups.push({actual,threshold,cert,early:early.queries,truth:actual>=threshold?"investigate":"below_threshold",
    decisions:{raw_count:cert.rawPositive>=threshold?"investigate":"below_threshold",
@@ -119,6 +121,7 @@ function selfTest(){
 }
 function experiment(){
  const tests=selfTest(),scenarios=[];
+ const paired=cohort(20261211,"none").map(g=>g.actual);for(const attack of ["inflate","suppress"])if(cohort(20261211,attack).some((g,i)=>g.actual!==paired[i]))throw Error("unpaired truth");
  for(const attack of ["none","inflate","suppress"]){
   const groups=Array.from({length:50},(_,i)=>cohort(20261211+i,attack)).flat();
   const methods=Object.fromEntries(["raw_count","deduplicated_count","robust"].map(m=>[m,metrics(groups,m)]));
@@ -128,11 +131,12 @@ function experiment(){
    return {epsilon,mean_absolute_noise:noisy.reduce((s,n,i)=>s+Math.abs(n-counts[i]),0)/counts.length,
     threshold_disagreement:noisy.filter((n,i)=>(n>=12)!==(counts[i]>=12)).length/counts.length};
   });
-  scenarios.push({attack,cohorts:50,roots_per_cohort:1000,buckets:groups.length,methods,
+  scenarios.push({attack,positive_buckets:groups.filter(g=>g.truth==="investigate").length,cohorts:50,roots_per_cohort:1000,buckets:groups.length,methods,
    mean_early_queries:groups.reduce((s,g)=>s+g.early,0)/groups.length,full_queries:50,
    mean_interval_width:groups.reduce((s,g)=>s+g.cert.upper-g.cert.lower,0)/groups.length,
    public_noise_simulation:dp});
  }
+ if(new Set(scenarios.map(s=>s.positive_buckets)).size!==1)throw Error("unpaired scenarios");
  return {model:"synthetic fixed roster; not real prevalence",threshold:12,roots_per_bucket:50,assumed_faulty_roots_per_bucket:3,missing_probability_honest:.10,
   tests,scenarios,limitations:["Roster and root assignment are trusted, not authenticated in this prototype.","No actual disclosure or legal violation established.","Opt-out is unknown, not negative.","Public noise simulation uses deterministic PRNG, not deployment-grade randomness.","No secure aggregation, DP composition accounting, identity verification, or external evidence acquisition."]};
 }
