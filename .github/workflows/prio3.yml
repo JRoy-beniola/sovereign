@@ -1,0 +1,25 @@
+name: Prio3 research benchmark
+on:
+  push:
+    paths:
+      - 'research/evidence/prio3/**'
+      - '.github/workflows/prio3.yml'
+  pull_request:
+    paths:
+      - 'research/evidence/prio3/**'
+      - '.github/workflows/prio3.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable run --release --manifest-path research/evidence/prio3/Cargo.toml -- prio_results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prio3-results
+          path: |
+            prio_results.json
+            research/evidence/prio3/Cargo.lock

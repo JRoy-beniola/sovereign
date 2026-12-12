@@ -1,0 +1,27 @@
+name: Two-aggregator research test
+on:
+  push:
+    paths:
+      - 'research/evidence/aggregation/**'
+      - 'research/evidence/collective_investigator.cjs'
+      - '.github/workflows/secure-aggregation.yml'
+  pull_request:
+    paths:
+      - 'research/evidence/aggregation/**'
+      - 'research/evidence/collective_investigator.cjs'
+      - '.github/workflows/secure-aggregation.yml'
+permissions:
+  contents: read
+jobs:
+  aggregation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node research/evidence/aggregation/integration_test.mjs aggregation_results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregation-results
+          path: aggregation_results.json

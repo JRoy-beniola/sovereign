@@ -1,0 +1,20 @@
+name: Citizen dashboard checks
+on:
+  push:
+    paths: ['demo/**', '.github/workflows/citizen-demo.yml']
+  pull_request:
+    paths: ['demo/**', '.github/workflows/citizen-demo.yml']
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node demo/test.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node demo/browser-test.cjs

@@ -1,0 +1,98 @@
+{
+  "source_run": "https://github.com/JRoy-beniola/sovereign/actions/runs/48746820310",
+  "benchmark": [
+    {
+      "certificate": {
+        "contributors": 50,
+        "decision": "investigate",
+        "eligible": 50,
+        "lower": 14,
+        "positive": 17,
+        "unknown": 0,
+        "upper": 20
+      },
+      "cohort": 50,
+      "count": 17,
+      "payload_note": "Prio includes two nonce copies, one encoded public share (empty for Count), input shares; raw counts just two field elements. Neither includes transport, credentials, preparation traffic or framing.",
+      "prio_client_payload_bytes": 5600,
+      "prio_ms": [
+        0.444992,
+        0.43067099999999997,
+        0.45691,
+        0.42503199999999997,
+        0.444511
+      ],
+      "raw_ms": [
+        0.040671,
+        0.041782,
+        0.042583,
+        0.041721999999999995,
+        0.042894
+      ],
+      "raw_share_payload_bytes": 800,
+      "repetitions": 5
+    },
+    {
+      "certificate": {
+        "contributors": 1000,
+        "decision": "investigate",
+        "eligible": 1000,
+        "lower": 331,
+        "positive": 334,
+        "unknown": 0,
+        "upper": 337
+      },
+      "cohort": 1000,
+      "count": 334,
+      "payload_note": "Prio includes two nonce copies, one encoded public share (empty for Count), input shares; raw counts just two field elements. Neither includes transport, credentials, preparation traffic or framing.",
+      "prio_client_payload_bytes": 112000,
+      "prio_ms": [
+        8.717076,
+        8.584109,
+        8.563387,
+        8.535036,
+        8.600423
+      ],
+      "raw_ms": [
+        0.8387279999999999,
+        0.8372850000000001,
+        0.827481,
+        0.8264900000000001,
+        0.815593
+      ],
+      "raw_share_payload_bytes": 16000,
+      "repetitions": 5
+    }
+  ],
+  "execution": "in-process, fresh random keys/nonces",
+  "honest": {
+    "accepted": 6,
+    "count": 2,
+    "expected": 2,
+    "rejected": 0
+  },
+  "library": "prio 0.16.8 / Prio3Count",
+  "limitations": [
+    "single-process harness, no independent operators",
+    "no eligibility integration or nonce ledger",
+    "single tampering strategy is not exhaustive malicious-client evaluation",
+    "timings exclude transport and credential verification",
+    "mathematical validity is not truthful evidence"
+  ],
+  "negative_control": {
+    "accepted": 5,
+    "certificate": {
+      "contributors": 5,
+      "decision": "below_threshold",
+      "eligible": 6,
+      "lower": 1,
+      "positive": 1,
+      "unknown": 1,
+      "upper": 2
+    },
+    "prio_count": 1,
+    "rejected": 1,
+    "true_count": 2,
+    "unvalidated_sum": 3
+  }
+}

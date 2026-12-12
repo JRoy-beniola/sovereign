@@ -1,0 +1,21 @@
+# Two-aggregator collective investigation v1
+
+Experimental protocol, not deployed or security audited. Implements additive secret sharing of a **valid binary** discrepancy indicator across two logically distinct aggregators. This is a deliberately incomplete reference, not a malicious-client-secure aggregation protocol. The dashboard remains unchanged.
+
+## Protocol
+- Scope/epoch is fixed; one credential/holder key per eligible subject is assumed, using the previous eligibility design. For each bit b, choose uniform a in F_p, p=2^255-19, and send a to server 0 and b-a mod p to server 1. Each share individually is uniform conditional on b. Node adapter uses rejection sampling from cryptographic random bytes.
+- Both servers receive the scoped credential, holder-signed envelope binding both share digests, and their own share. The share commitment hashes a domain-separated tuple (scope, holder, side, share). It is not a zero-knowledge bit proof; hiding relies on high-entropy shares, SHA-256 and noncollusion. Neither server receives the other share. Credential and action verifiers are dependency-injected; the test exercises stubs, not integrated blind RSA. The signed envelope is compatible with the existing JSON-encoded action proof.
+- Duplicate identical packets are idempotent. Conflicting signed submissions or withdrawal remove that holder from the local manifest. At freeze, intersect the two manifests by holder and identical envelope. One-sided dropout, conflicts and withdrawals exclude that holder from the sum. Unredeemed and excluded roots are unknown, not zero. Both aggregators release exactly one sum over the same intersection if minimum cohort size is satisfied. The combiner rejects mismatched selection digests, scope, counts and sums outside [0,m]. No public release, incremental snapshots, or overlapping subset queries in this model.
+- Given m matched contributors and sum P, U=N-m; apply the existing [max(0,P-f), min(N,P+U+f)] certificate. This is sound only with one valid binary contribution per eligible subject, correct aggregate execution, trusted cohort size and at most f false consistent bits. No proof of actual data disclosure or wrongdoing.
+
+## Critical distinction
+An attacker can submit shares reconstructing 2 instead of 0 or 1. If the final sum remains within [0,m], the aggregate range check does not detect it. A negative control explicitly demonstrates this. Consequently the previous bounded-fault guarantee does NOT apply to arbitrary malicious share inputs; do not deploy or present this as adversarially secure. Next step is a reviewed verifiable distributed aggregation primitive (e.g. Prio3/VDAF), not a home-grown bit proof. See https://datatracker.ietf.org/doc/draft-irtf-cfrg-vdaf/ and https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/corrigan-gibbs.
+
+## Threat model
+Honest noncolluding servers, honest-validating client encoder, authenticated channels and matching frozen manifests assumed. No actual independent operators, transport, manifest authentication, crash-safe release ledger, secure deletion, or protection from malicious aggregator manipulating sums or peer manifests. Both servers see holder key, scope, participation, and share commitments. Collusion reconstructs each bit; metadata correlation and tiny/known cohorts may reveal information even without collusion. Minimum cohort is not differential privacy. Coordinator sees exact aggregate and must not publish it without a reviewed release policy. Withdrawal is prospective before freeze, not retroactive deletion from released data. Cross-epoch composition, malicious issuer, Sybil attacks, correlated evidence and independent provenance remain unresolved.
+
+## Tests
+Run:
+    node research/evidence/aggregation/integration_test.mjs /tmp/aggregation_results.json
+
+The state machine was executed against the actual previous certificate with deterministic mock hash/randomness and stub credential/action checks: 16 checks passed, including a deliberate undetected nonbinary-input negative control. The Node test repeats the same logic with SHA-256 and OS-backed randomness; CI is required to confirm execution. This does not exercise actual blind credentials nor prove a cryptographic security theorem. The stored result records precisely that execution scope. No real citizen data.

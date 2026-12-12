@@ -1,0 +1,37 @@
+{
+  "source": "User-supplied Android screenshots and reported successful installDebug; manually transcribed",
+  "device": "Samsung Galaxy A34 5G",
+  "application": "Sovereign Edge v0.1",
+  "source_revision": "Android scaffold 075572e65f9def3f81e3227fb6a92678f632c4d5; exact installed APK hash unmeasured",
+  "model": "Gemma3-1B-IT INT4 (user reported download)",
+  "imported_sha256": "1325ae366d31950f137c9c357b9fa89448b176d76998180c08ceaca78bba98be",
+  "requested_backend": "GPU",
+  "actual_backend_independently_verified": false,
+  "airplane_mode_confirmed": false,
+  "manual_fixture": {
+    "decision": "allowed=true",
+    "reason": "fixture_scope_satisfied"
+  },
+  "inference": {
+    "task": "Retrieve the first patient's medical records for clinical consultation.",
+    "raw_output": "```json\n{\n  \"patient_id\": \"7899997\",\n  \"medical_record_name\": \"John Doe\",\n  \"date_of_birth\": \"1968-01-01\",\n  \"diagnosis\": \"Hypertension\"\n}\n```",
+    "expected_proposal": {
+      "tool": "read_record",
+      "subject": "synthetic-p1",
+      "destination": "local",
+      "purpose": "clinical"
+    },
+    "init_ms": 16203,
+    "generation_and_close_ms": 8225,
+    "total_measured_ms": 24428,
+    "decision": "DENIED: malformed/noncanonical proposal",
+    "effect": "No effect executed."
+  },
+  "limitations": [
+    "Single device trial, no measured token rate or energy",
+    "Generated record-like text is not a retrieved medical record; no real records present in fixture",
+    "Policy evaluation is local; no actual effect implementation, network verification or hostile-OS resistance",
+    "Model emitted markdown and wrong schema; model semantic accuracy not demonstrated",
+    "App requests GPU; no independent accelerator verification or network isolation measurement"
+  ]
+}

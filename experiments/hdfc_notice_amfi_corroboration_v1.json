@@ -1,0 +1,112 @@
+{
+  "source_url": "https://files.hdfcfund.com/s3fs-public/2026-11/Consolidated%20Notice%20for%20Expense%20change%2006-11-2026%20RP%20WEF%2016-11-2026.pdf?VersionId=PYeb5blXkxXtnOB2XjDe2x7HPp0ozMKa",
+  "source_date": "2026-11-06",
+  "effective_date": "2026-11-16",
+  "publisher": "HDFC Asset Management Company Limited",
+  "source_field": "Base Expense Ratio (BER), regular plan",
+  "comparison_archive": "amfi_hdfc_2026_11.tar.gz",
+  "archive_source": "user supplied",
+  "comparison_field": "R_BER",
+  "before_date": "2026-11-15",
+  "after_date": "2026-11-16",
+  "method": "Manually transcribed notice table after inspecting PDF screenshot; programmatically matched exact scheme name case-insensitively and extracted both dated AMFI records from archive. All 20 values match numerically.",
+  "columns": [
+    "scheme_name",
+    "nsdl_code",
+    "notice_existing_pct",
+    "notice_proposed_pct",
+    "amfi_before_pct",
+    "amfi_after_pct"
+  ],
+  "rows": [
+    [
+      "HDFC Arbitrage Fund",
+      "HDFC/O/H/ARB/07/08/0017",
+      "0.80",
+      "0.76",
+      "0.8000",
+      "0.7600"
+    ],
+    [
+      "HDFC BSE REITS and Commercial Real Estate Index Fund",
+      "HDFC/O/O/EIN/26/08/0152",
+      "0.85",
+      "0.80",
+      "0.8500",
+      "0.8000"
+    ],
+    [
+      "HDFC Gilt Fund",
+      "HDFC/O/D/GIL/01/06/0008",
+      "0.70",
+      "0.65",
+      "0.7000",
+      "0.6500"
+    ],
+    [
+      "HDFC Gold Silver Passive FOF",
+      "HDFC/O/O/FOD/26/03/0148",
+      "0.48",
+      "0.42",
+      "0.4800",
+      "0.4200"
+    ],
+    [
+      "HDFC Medium Term Fund",
+      "HDFC/O/D/MDF/18/03/0035",
+      "1.11",
+      "1.08",
+      "1.1100",
+      "1.0800"
+    ],
+    [
+      "HDFC Money Market Fund",
+      "HDFC/O/D/MMF/18/03/0033",
+      "0.35",
+      "0.32",
+      "0.3500",
+      "0.3200"
+    ],
+    [
+      "HDFC Nifty Auto Index Fund",
+      "HDFC/O/O/EIN/26/03/0149",
+      "0.75",
+      "0.70",
+      "0.7500",
+      "0.7000"
+    ],
+    [
+      "HDFC Nifty India Consumption Index Fund",
+      "HDFC/O/O/EIN/25/11/0145",
+      "0.69",
+      "0.66",
+      "0.6900",
+      "0.6600"
+    ],
+    [
+      "HDFC Nifty India Digital Index Fund",
+      "HDFC/O/O/EIN/24/09/0137",
+      "0.71",
+      "0.68",
+      "0.7100",
+      "0.6800"
+    ],
+    [
+      "HDFC Nifty500 Multicap 50:25:25 Index Fund",
+      "HDFC/O/O/EIN/24/06/0135",
+      "0.64",
+      "0.61",
+      "0.6400",
+      "0.6100"
+    ]
+  ],
+  "matched_values": 20,
+  "compared_values": 20,
+  "provenance_assessment": "Two publication channels; possible shared AMC origin. Conservatively one upstream fault domain until independent generation or verification is established.",
+  "limitations": [
+    "Notice describes proposed BER changes, not total expense ratio or independently audited realization.",
+    "No proof of source independence or publisher-level accuracy.",
+    "One notice, selected by availability; not representative cross-source error rate.",
+    "PDF source URL preserved; original bytes not archived here."
+  ]
+}

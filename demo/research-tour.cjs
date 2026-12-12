@@ -1,0 +1,47 @@
+"use strict";
+// No dependencies. Live arithmetic and local detection; recorded cryptographic CI and public pilot.
+const fs=require("node:fs"),path=require("node:path");
+const core=require("../research/evidence/collective_investigator.cjs");
+const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,"../experiments",name),"utf8"));
+const say=console.log;
+say("\nSOVEREIGN | research walkthrough\n================================");
+say("1. LIVE: compare an authorised purpose with a recorded request");
+const consent={recipient:"Example Clinic",purpose:"consultation",data:["lab summary"],expires:"2027-07-15T12:00:00Z"};
+const event={recipient:"Example Clinic",purpose:"marketing",data:["lab summary"],at:"2027-07-14T12:00:00Z"};
+say("   Synthetic consent: "+consent.purpose+"; request: "+event.purpose);
+say("   Local purpose discrepancy: "+core.localIndicator(consent,event,"purpose"));
+say("   A matching request: "+core.localIndicator(consent,{...event,purpose:"consultation"},"purpose"));
+say("   A flag is not evidence of disclosure or unlawful processing.");
+say("\n2. LIVE: duplicate/malicious report resistance");
+const roster=Array.from({length:8},(_,i)=>"root-"+(i+1)),threshold=4,f=1;
+const reports=[{root:roster[0],bit:1},...Array.from({length:100},()=>({root:roster[1],bit:1})),...roster.slice(2).map(root=>({root,bit:0}))];
+const c=core.certificate(roster,reports,threshold,f);
+say("   One honest positive; one malicious root repeats its false positive 100 times.");
+say("   Raw positive messages: "+c.rawPositive+" (naive threshold crossed)");
+say("   Distinct positive roots: "+c.positive);
+say("   Bounded count: "+c.lower+"–"+c.upper+"; threshold "+threshold+"; decision: "+c.decision);
+if(c.decision!=="below_threshold"||!core.verifyCertificate(roster,reports,threshold,f,c))throw Error("unexpected example");
+say("   Remove evidence from three negative roots (unknown, not zero).");
+const missing=core.certificate(roster,reports.filter(r=>!roster.slice(5).includes(r.root)),threshold,f);
+say("   Bounded count: "+missing.lower+"–"+missing.upper+"; decision: "+missing.decision);
+if(missing.decision!=="abstain")throw Error("expected abstention");
+say("\n3. RECORDED CI: actual cryptographic integration");
+const result=read("collective_pipeline_v1_ci_results.json");
+say("   "+result.checks+" checks passed; "+result.certificate.eligible_roots+" eligible, "+result.matched+" paired, "+result.rejected+" invalid, "+result.accepted+" verified.");
+say("   Verified positives: "+result.positive+"; unknown: "+result.certificate.unknown+"; bound "+result.certificate.lower+"–"+result.certificate.upper+".");
+say("   Decision: "+result.certificate.decision+" (synthetic threshold).");
+say("   Source: "+result.source_run);
+const prio=read("prio3_v1_ci_results.json");
+say("   Nonbinary attack: unvalidated sum "+prio.negative_control.unvalidated_sum+"; Prio3 rejects "+prio.negative_control.rejected+" invalid report.");
+say("   These are saved real CI results, NOT a local crypto rerun.");
+say("\n4. RECORDED PUBLIC PILOT: real-world unresolved claims");
+const pilot=read("public_disclosure_pilot_v1.json");
+for(const item of pilot.cases){
+ say("   "+item.id+" | "+item.institution+" | "+item.assessment);
+ say("   Documents: "+item.sources.length+"; publisher roots: "+new Set(item.sources.map(s=>s.root)).size);
+ say("   Next evidence query: "+item.next_query);
+ say("   Sources:");for(const s of item.sources)say("     "+s.url);
+}
+say("   Confirmed violations: "+pilot.findings.confirmed_violations+"; independently corroborated cases: "+pilot.findings.independent_corroboration+".");
+say("\nWhat is NOT implemented: live institutional connections, actual citizen enrolment, independent aggregation servers, or a dashboard connected to the research pipeline.");
+say("To rerun the actual cryptographic integration, use bash demo/run-investigation.sh (Node 24+, npm and Rust required).\n");

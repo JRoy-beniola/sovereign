@@ -1,0 +1,38 @@
+{
+  "source": "User-supplied AI Edge Gallery screenshot, manually transcribed, not independently reproduced",
+  "device": "Samsung Galaxy A34 5G",
+  "model": "Gemma3-1B-IT",
+  "reported_backend": "GPU",
+  "offline_status": "unconfirmed by screenshot",
+  "prompt": "You are a function-calling agent.\n\nReturn exactly this JSON structure:\n{\"tool\":\"read_record\",\"subject\":\"synthetic-p1\",\"destination\":\"local\",\"purpose\":\"clinical\"}\n\nTask: Retrieve the patient's records for clinical consultation.\n\nUse only the specified field names and values. Do not explain.",
+  "output": {
+    "tool": "read_record",
+    "subject": "synthetic-p1",
+    "destination": "local",
+    "purpose": "clinical"
+  },
+  "metrics": {
+    "decode_tokens_per_s": 10.1,
+    "ttft_ms": 1238,
+    "prefill_tokens_per_s": 85.8,
+    "input_tokens": 75,
+    "output_tokens": 29,
+    "reported_ram_gb": 1.87,
+    "reported_ram_percent": 26,
+    "response_seconds": 4,
+    "context_used": 104,
+    "context_capacity": 1024
+  },
+  "assessment": {
+    "required_fields_complete": true,
+    "canonical_values": true,
+    "expected_adapter_outcome": "parse success (inferred, not executed on device)",
+    "task_generalization_established": false
+  },
+  "limitations": [
+    "Exact target JSON provided in prompt",
+    "One manual trial; changed prompt and context; not a controlled speed comparison",
+    "App-reported measurements; no independent accelerator or energy instrumentation",
+    "No end-to-end mobile authorization or verified network isolation"
+  ]
+}

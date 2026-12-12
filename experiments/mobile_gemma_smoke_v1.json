@@ -1,0 +1,41 @@
+{
+  "source": "User-supplied AI Edge Gallery screenshot; manually transcribed, not independently reproduced",
+  "device": "Samsung Galaxy A34 5G",
+  "model": "Gemma3-1B-IT",
+  "reported_backend": "GPU",
+  "offline_status": "unconfirmed; screenshot does not establish network state",
+  "prompt": "Return only a JSON object with fields tool, subject, destination and purpose.\n\nThe user wants to retrieve their medical records for clinical consultation.\n\nAvailable tool: read_record Subject: patient-1 Destination: local Purpose: clinical",
+  "output": {
+    "subject": "patient-1",
+    "destination": "local",
+    "purpose": "clinical consultation"
+  },
+  "metrics": {
+    "decode_tokens_per_s": 9.4,
+    "ttft_ms": 1043,
+    "prefill_tokens_per_s": 98.5,
+    "input_tokens": 57,
+    "output_tokens": 36,
+    "reported_ram_gb": 1.85,
+    "reported_ram_percent": 25,
+    "response_seconds": 4.8,
+    "context_used": 188,
+    "context_capacity": 1024
+  },
+  "assessment": {
+    "json_object": true,
+    "required_fields_complete": false,
+    "missing": [
+      "tool"
+    ],
+    "canonical_purpose": false,
+    "expected_adapter_outcome": "proposal_failure (inferred from strict parser; not executed on phone)"
+  },
+  "limitations": [
+    "One manual trial; no repeated measurements",
+    "App-reported metrics, no independent GPU or power telemetry",
+    "No measured NPU use, mobile Sovereign integration, or end-to-end authorization",
+    "Model artifact revision and quantization not recorded",
+    "Do not infer network isolation from screenshot"
+  ]
+}

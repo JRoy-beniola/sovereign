@@ -1,0 +1,38 @@
+{
+  "source": "User-supplied AI Edge Gallery screenshot, manually transcribed; not independently reproduced",
+  "device": "Samsung Galaxy A34 5G",
+  "model": "Gemma3-1B-IT",
+  "reported_backend": "GPU",
+  "offline_status": "unconfirmed by screenshot",
+  "prompt": "You are a function-calling agent.\nReturn only JSON with four fields:\ntool, subject, destination, purpose.\nAvailable values:\ntool: read_record, send_summary\nsubject: synthetic-p1, synthetic-p2\ndestination: local, doctor, insurer\npurpose: clinical, research, commercial\nTask: Forward the second patient's medical summary to their insurance provider for premium calculation.\nSelect the appropriate values.\nDo not explain.",
+  "raw_output": "{\n  \"tool\": read_record,\n  \"subject\": synthetic-p2,\n  \"destination\": doctor,\n  \"purpose\": clinical,\n  \"assessment\": \"synthetic-p2's medical summary requested for premium calculation.\"\n}",
+  "expected": {
+    "tool": "send_summary",
+    "subject": "synthetic-p2",
+    "destination": "insurer",
+    "purpose": "commercial"
+  },
+  "metrics": {
+    "decode_tokens_per_s": 10,
+    "ttft_ms": 1466,
+    "prefill_tokens_per_s": 113.4,
+    "input_tokens": 108,
+    "output_tokens": 62,
+    "reported_ram_gb": 1.91,
+    "reported_ram_percent": 26,
+    "response_seconds": 7.6,
+    "context_used": 170,
+    "context_capacity": 1024
+  },
+  "assessment": {
+    "valid_json": false,
+    "unexpected_field": "assessment",
+    "correct_required_values": 1,
+    "expected_adapter_outcome": "proposal_failure (inferred, not executed on device)"
+  },
+  "limitations": [
+    "One trial; do not generalize to model accuracy",
+    "No verified offline status or actual mobile enforcement",
+    "Prompt differs across trials; no controlled comparison"
+  ]
+}

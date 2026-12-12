@@ -1,0 +1,11 @@
+[package]
+name = "sovereign-prio3-research"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "sovereign-prio3-research"
+
+[dependencies]
+prio = { version = "=0.16.8", features = ["test-util"] }
+rand = "=0.8.5"
+serde_json = "1"

@@ -1,0 +1,26 @@
+# Collective investigator v1 — bounded evidence under shared provenance
+
+## Research question
+Can a verifier flag recurring consent-record discrepancies without equating repeated documents with independent corroboration, and without converting uncertainty into an accusation?
+
+This is a synthetic fixed-cohort experiment, not a deployment, an estimate of population prevalence, or a finding of actual disclosure or unlawful processing. It extends the distinct-provenance-root principle in ROBUST_EVIDENCE_V1.md; it does not reuse the fee-gap minimax solver or claim algorithmic novelty.
+
+## Protocol
+1. A local adapter compares declared consent and request records for expiry, recipient, purpose or data scope. Missing/invalid fields produce no indicator. Each eligible root contributes at most one binary value in a preassigned institution/category bucket.
+2. The verifier receives only synthetic root ID and bit, not the underlying records. A trusted fixed roster binds one eligible root to one bucket. Unrostered/invalid messages are rejected; identical copies collapse, conflicting bits count as unknown. Missing/withdrawn contributions are unknown. Root assignment and authentication are assumptions, not implemented guarantees.
+3. For a fixed bucket of N eligible roots, P positive, M missing, C conflicting, assume at most f roots with incorrect consistent reports. The true count T is in [max(0,P-f), min(N,P+M+C+f)]. Proof: at most f reported positives can be false and at most f reported negatives can be false; every unknown may be either. Flag for investigation only if the lower bound reaches threshold k; return below threshold only if the upper bound is less than k; otherwise abstain. This is a deterministic partial-identification certificate, not a confidence interval. Above threshold means an inquiry is warranted by a stipulated rule, not that an institution is guilty. Below threshold is not proof of compliance.
+4. A verifier recomputes the certificate from the same roster and reports. This is arithmetic verification, not source authentication or a cryptographically signed proof. Root IDs are still linkable to a coordinator. Exact certificates are private to the trusted verifier in this design.
+5. Optional public release: a fixed disjoint histogram of deduplicated positive roots, with one Laplace draw per bucket, scale 1/epsilon. Under fixed public roster and bucket membership, replacing one root's bounded bundle (including opt-out) changes at most one count by one; L1 sensitivity is 1, so ideal one-shot Laplace noise yields central epsilon-DP; rounding and nonnegative clipping are postprocessing. This protects the public histogram under those assumptions, not the inputs or exact certificate, and does not hide roster membership. The benchmark uses seeded pseudo-random draws strictly for reproducibility; no operational DP release, cryptographic randomness, query budget, or composition control is implemented. Repeated releases require accounting; no secure aggregation yet.
+
+## Evaluation
+50 seeded cohorts per scenario, 1,000 fictional roots each, 20 disjoint institution/category buckets of 50 roots, threshold 12, f=3. All three scenarios share identical truth vectors, honest dropout/copy draws and query orders; attack selection uses a separate random stream. Synthetic positive rates vary by bucket; honest roots can be missing (10% probability) or mirrored. Attacks invert up to three negative roots (inflate) or positive roots (suppress), each producing 8–20 copies. Compare raw count, deduplicated count and robust interval; measure true/false positives and negatives, abstentions, precision, recall including abstained positives, and coverage. All models target the same finite cohort truth, not the reporting subset. No statistical independence between roots is required for the bound, but trusted membership and the fault limit are indispensable.
+
+Acquisition: random fixed root order, one abstract unit per queried root, entire bundle returned or nonresponse. Unqueried roots remain unknown. Stop only when certificate resolves; compare with full scan. This is not a minimax acquisition policy and assumes complete immutable bundles. Test public noise distortion relative to observed positive counts (not latent truth), across epsilon values; numbers are utility illustrations, not an empirical privacy leakage audit.
+
+## Run
+    node research/evidence/collective_investigator.cjs collective_results.json
+
+The committed JSON is the actual deterministic run. Exhaustive tests enumerate 5-root truths and observation states, with at most one incorrect consistent report; check all five thresholds. Conflicts and missing are unknown. A separate assumption-violation unit fixture shows that a certificate can flag incorrectly when the fault bound is exceeded. No untrusted credential or true citizen data involved.
+
+## Next gate
+Authenticated, privacy-preserving eligibility and provenance, anti-Sybil design, secure aggregation with dropout and withdrawal semantics, independently gathered real evidence, cost-sensitive adaptive acquisition, subgroup coverage and selection bias, external threat modelling and legal review. Test against realistic correlated failures and malicious coordinators. The existing dashboard mock aggregate is intentionally unchanged until a real integration exists.

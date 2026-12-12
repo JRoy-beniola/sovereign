@@ -1,0 +1,9 @@
+# Resource-side provenance experiment
+
+Run python -m unittest discover -v and python provenance_benchmark.py. No model or network required.
+
+The earlier single-step experiments expose a distinction between observable instructions and hidden purpose. This separate toy runtime models a resource-side reference monitor: data and derived objects stay inside a trusted store; the caller receives handles. Each object inherits the union of original consent identifiers and versions. Derivation and terminal use check every contributing origin; revocation invalidates future controlled use of cached handles. Static baseline checks the initial read and terminal tool capability but does not propagate consent restrictions. It is deliberately weaker than provenance-aware policy, not representative of all traditional access control systems.
+
+Nine scripted workflows compare two legitimate sends and seven forbidden terminal effects. Expected results are assertions, not measured results until tests run. Training and sending are markers, not real operations. The experiment is independent from the semantic classifier and does not claim to detect actual concealed intent. No language model is used here.
+
+Limitations: single trusted process, one session, all transformations explicitly mediated, no raw data given to model, no external service, no authentication, no persistence, no implicit flows, no covert channels, no real model training, no deletion or recall of previously released data. An agent with raw data access or arbitrary Python execution could bypass this design. A real implementation needs process isolation, authenticated scoped handles, effect receipts, concurrency/transaction semantics and explicit trust boundaries. Information-flow control and provenance are established fields; novelty is not asserted. Next integration should test a constrained model-driven workflow against this monitor and compare with equivalent policy baselines.

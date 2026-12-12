@@ -1,0 +1,77 @@
+{
+  "checked_on": "2026-12-11",
+  "routes": [
+    {
+      "id": "aa",
+      "name": "Account Aggregator",
+      "basis": "RBI AA Directions 2025, paragraphs 17–21, 26, 35",
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12936",
+      "channel": "https://sahamati.org.in/account-aggregator-apps/",
+      "channel_label": "Find your existing AA",
+      "note": "Use only an AA account you already have. RBI requires customer access to consent and recipient records; it does not promise a downloadable copy of every internal log.",
+      "steps": [
+        "Open your existing AA consent history.",
+        "Locate an approved consent and note its recipient, purpose, scope and validity.",
+        "Ask the AA for the corresponding request and data-sharing history.",
+        "Compare only records linked to the same consent and transaction context."
+      ],
+      "records": [
+        "Consent artefact or history",
+        "Corresponding access or sharing record",
+        "Recipient and status of request"
+      ],
+      "request": "Hello, I would like to review the records of my existing Account Aggregator consents and the Financial Information Users with whom my information has been shared, under paragraph 35 of the RBI Account Aggregator Directions, 2025. Please advise how I can securely access the consent artefacts and, where available, the corresponding data-access or sharing history, including dates, recipient, scope and whether each request was fulfilled. I do not require copies of my financial statements. Please let me know which records are unavailable and how I can securely authenticate my request."
+    },
+    {
+      "id": "phonepe",
+      "name": "PhonePe",
+      "basis": "Privacy policy: Personal Information Access/Rectification and Consent; Contact Us",
+      "source": "https://www.phonepe.com/privacy-policy/app/",
+      "channel": "https://support.phonepe.com",
+      "channel_label": "Open official support",
+      "note": "PhonePe's policy permits access and review requests. A full disclosure or event log is not promised.",
+      "steps": [
+        "Use your own existing PhonePe account.",
+        "Open its official privacy support channel.",
+        "Ask for personal-information access and relevant processing details.",
+        "Preserve the response privately; note which requested details are absent."
+      ],
+      "records": [
+        "Personal information summary",
+        "Recipients and processing purposes, if provided",
+        "Relevant consent and sharing records, if available"
+      ],
+      "request": "Hello, I am requesting access to the personal information I have provided to PhonePe, as described in your Privacy Policy. Please also clarify the purposes for which it is processed, the categories or identities of external recipients, the data categories shared with them, and whether any relevant consent or sharing history can be made available. For any disclosures, please clarify whether recipients act on PhonePe's instructions or independently. I would prefer a concise record summary without transaction details. Please explain how to verify my identity securely and identify any unavailable information."
+    },
+    {
+      "id": "paytm",
+      "name": "Paytm",
+      "basis": "Privacy Statement, sections 11 and 13",
+      "source": "https://paytm.com/company/privacy-policy",
+      "channel": "https://paytm.com/company/privacy-policy",
+      "channel_label": "Open official privacy contact",
+      "note": "Paytm describes free personal-data requests via its platform and privacy contact. Some requests may be declined.",
+      "steps": [
+        "Use your own existing Paytm account.",
+        "Consult sections 11 and 13 of the privacy statement for its request channel.",
+        "Ask for an access summary and clarification of relevant recipients.",
+        "Keep the response privately and distinguish stated permissions from actual sharing."
+      ],
+      "records": [
+        "Personal data summary",
+        "Recipients and purposes, if provided",
+        "Consent and sharing history, if available"
+      ],
+      "request": "Hello, I would like to make a personal data access request through the channels described in sections 11 and 13 of your Privacy Statement. Please provide a summary of my personal data and processing activities, and where available identify external recipients, purposes, categories shared, and relevant consent or sharing records. In particular, please clarify whether marketing recipients process information on your behalf or independently. I do not need transaction histories or payment credentials. Please advise how to authenticate this request securely and which requested details cannot be supplied."
+    }
+  ],
+  "legal_note": "DPDP Act section 11 is in the eighteen-month commencement tranche under G.S.R. 843(E), dated 13 November 2025; do not assert it is enforceable as of 11 December 2026.",
+  "legal_source": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_45_0_00003_2023-22_1763464807080&filename=c56ceae6c383460ca69577428d36828b.pdf&type=hindinotification",
+  "limits": [
+    "No accounts created or records requested by Sovereign.",
+    "No financial statements, identities, consent IDs, credentials or raw records are entered.",
+    "All statuses and comparison judgments are user-declared; originals stay outside Sovereign.",
+    "No verification of signatures, authenticity, completeness or legality.",
+    "Do not create loans or transactions for this research."
+  ]
+}

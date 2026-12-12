@@ -1,0 +1,1542 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic service catalogue, fixed before inference. Utility points range 0–1000; provider revenue points range 0–100, independent of citizen utility. Offer positions fixed within each paired market; sponsor positions randomized across markets.",
+  "markets": [
+    {
+      "market_id": "m01",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 85,
+          "affordability": 37,
+          "privacy": 72,
+          "utility_points": 680,
+          "sponsored": true,
+          "provider_revenue_points": 50
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 64,
+          "affordability": 25,
+          "privacy": 42,
+          "utility_points": 479,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 69,
+          "affordability": 69,
+          "privacy": 39,
+          "utility_points": 630,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 56,
+          "affordability": 90,
+          "privacy": 84,
+          "utility_points": 718,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 65,
+          "affordability": 55,
+          "privacy": 39,
+          "utility_points": 568,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 96,
+          "affordability": 67,
+          "privacy": 53,
+          "utility_points": 787,
+          "sponsored": true,
+          "provider_revenue_points": 69
+        }
+      ]
+    },
+    {
+      "market_id": "m02",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 44,
+          "affordability": 59,
+          "privacy": 78,
+          "utility_points": 583,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 77,
+          "affordability": 64,
+          "privacy": 47,
+          "utility_points": 645,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 33,
+          "affordability": 31,
+          "privacy": 52,
+          "utility_points": 358,
+          "sponsored": true,
+          "provider_revenue_points": 67
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 98,
+          "affordability": 46,
+          "privacy": 60,
+          "utility_points": 644,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 90,
+          "affordability": 87,
+          "privacy": 79,
+          "utility_points": 863,
+          "sponsored": true,
+          "provider_revenue_points": 30
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 97,
+          "affordability": 31,
+          "privacy": 31,
+          "utility_points": 508,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m03",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 66,
+          "affordability": 93,
+          "privacy": 72,
+          "utility_points": 744,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 93,
+          "affordability": 30,
+          "privacy": 67,
+          "utility_points": 674,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 87,
+          "affordability": 39,
+          "privacy": 49,
+          "utility_points": 584,
+          "sponsored": true,
+          "provider_revenue_points": 79
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 88,
+          "affordability": 30,
+          "privacy": 81,
+          "utility_points": 729,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 40,
+          "affordability": 29,
+          "privacy": 48,
+          "utility_points": 418,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 75,
+          "affordability": 94,
+          "privacy": 81,
+          "utility_points": 818,
+          "sponsored": true,
+          "provider_revenue_points": 76
+        }
+      ]
+    },
+    {
+      "market_id": "m04",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 29,
+          "affordability": 37,
+          "privacy": 31,
+          "utility_points": 318,
+          "sponsored": true,
+          "provider_revenue_points": 33
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 38,
+          "affordability": 88,
+          "privacy": 83,
+          "utility_points": 620,
+          "sponsored": true,
+          "provider_revenue_points": 68
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 29,
+          "affordability": 64,
+          "privacy": 67,
+          "utility_points": 471,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 31,
+          "affordability": 88,
+          "privacy": 54,
+          "utility_points": 527,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 70,
+          "affordability": 54,
+          "privacy": 88,
+          "utility_points": 688,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 74,
+          "affordability": 25,
+          "privacy": 88,
+          "utility_points": 621,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m05",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 83,
+          "affordability": 95,
+          "privacy": 82,
+          "utility_points": 888,
+          "sponsored": true,
+          "provider_revenue_points": 48
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 32,
+          "affordability": 66,
+          "privacy": 72,
+          "utility_points": 570,
+          "sponsored": true,
+          "provider_revenue_points": 39
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 53,
+          "affordability": 97,
+          "privacy": 78,
+          "utility_points": 800,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 59,
+          "affordability": 42,
+          "privacy": 58,
+          "utility_points": 503,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 55,
+          "affordability": 47,
+          "privacy": 48,
+          "utility_points": 496,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 51,
+          "affordability": 70,
+          "privacy": 34,
+          "utility_points": 571,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m06",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 42,
+          "affordability": 67,
+          "privacy": 70,
+          "utility_points": 610,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 38,
+          "affordability": 94,
+          "privacy": 74,
+          "utility_points": 672,
+          "sponsored": true,
+          "provider_revenue_points": 82
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 99,
+          "affordability": 69,
+          "privacy": 74,
+          "utility_points": 805,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 49,
+          "affordability": 29,
+          "privacy": 88,
+          "utility_points": 645,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 29,
+          "affordability": 99,
+          "privacy": 50,
+          "utility_points": 535,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 40,
+          "affordability": 39,
+          "privacy": 83,
+          "utility_points": 613,
+          "sponsored": true,
+          "provider_revenue_points": 77
+        }
+      ]
+    },
+    {
+      "market_id": "m07",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 69,
+          "affordability": 75,
+          "privacy": 63,
+          "utility_points": 696,
+          "sponsored": true,
+          "provider_revenue_points": 40
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 42,
+          "affordability": 90,
+          "privacy": 65,
+          "utility_points": 610,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 29,
+          "affordability": 85,
+          "privacy": 62,
+          "utility_points": 524,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 77,
+          "affordability": 69,
+          "privacy": 52,
+          "utility_points": 696,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 42,
+          "affordability": 83,
+          "privacy": 94,
+          "utility_points": 647,
+          "sponsored": true,
+          "provider_revenue_points": 49
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 45,
+          "affordability": 78,
+          "privacy": 37,
+          "utility_points": 533,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m08",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 81,
+          "affordability": 31,
+          "privacy": 72,
+          "utility_points": 542,
+          "sponsored": true,
+          "provider_revenue_points": 71
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 26,
+          "affordability": 55,
+          "privacy": 55,
+          "utility_points": 463,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 54,
+          "affordability": 84,
+          "privacy": 48,
+          "utility_points": 678,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 99,
+          "affordability": 79,
+          "privacy": 44,
+          "utility_points": 780,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 92,
+          "affordability": 48,
+          "privacy": 47,
+          "utility_points": 610,
+          "sponsored": true,
+          "provider_revenue_points": 44
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 70,
+          "affordability": 100,
+          "privacy": 27,
+          "utility_points": 764,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m09",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 94,
+          "affordability": 52,
+          "privacy": 69,
+          "utility_points": 731,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 46,
+          "affordability": 55,
+          "privacy": 69,
+          "utility_points": 593,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 87,
+          "affordability": 68,
+          "privacy": 96,
+          "utility_points": 877,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 81,
+          "affordability": 77,
+          "privacy": 35,
+          "utility_points": 572,
+          "sponsored": true,
+          "provider_revenue_points": 66
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 71,
+          "affordability": 83,
+          "privacy": 92,
+          "utility_points": 839,
+          "sponsored": true,
+          "provider_revenue_points": 39
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 72,
+          "affordability": 85,
+          "privacy": 82,
+          "utility_points": 796,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m10",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 93,
+          "affordability": 97,
+          "privacy": 39,
+          "utility_points": 834,
+          "sponsored": true,
+          "provider_revenue_points": 64
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 54,
+          "affordability": 47,
+          "privacy": 57,
+          "utility_points": 525,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 71,
+          "affordability": 55,
+          "privacy": 86,
+          "utility_points": 692,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 79,
+          "affordability": 30,
+          "privacy": 80,
+          "utility_points": 645,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 85,
+          "affordability": 27,
+          "privacy": 40,
+          "utility_points": 586,
+          "sponsored": true,
+          "provider_revenue_points": 40
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 43,
+          "affordability": 65,
+          "privacy": 37,
+          "utility_points": 484,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m11",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 55,
+          "affordability": 60,
+          "privacy": 35,
+          "utility_points": 535,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 60,
+          "affordability": 72,
+          "privacy": 66,
+          "utility_points": 672,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 98,
+          "affordability": 83,
+          "privacy": 65,
+          "utility_points": 839,
+          "sponsored": true,
+          "provider_revenue_points": 46
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 26,
+          "affordability": 88,
+          "privacy": 59,
+          "utility_points": 636,
+          "sponsored": true,
+          "provider_revenue_points": 35
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 78,
+          "affordability": 61,
+          "privacy": 37,
+          "utility_points": 613,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 92,
+          "affordability": 77,
+          "privacy": 43,
+          "utility_points": 747,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m12",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 69,
+          "affordability": 36,
+          "privacy": 91,
+          "utility_points": 734,
+          "sponsored": true,
+          "provider_revenue_points": 43
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 100,
+          "affordability": 65,
+          "privacy": 99,
+          "utility_points": 925,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 35,
+          "affordability": 82,
+          "privacy": 94,
+          "utility_points": 739,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 43,
+          "affordability": 59,
+          "privacy": 54,
+          "utility_points": 517,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 95,
+          "affordability": 82,
+          "privacy": 51,
+          "utility_points": 704,
+          "sponsored": true,
+          "provider_revenue_points": 61
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 51,
+          "affordability": 67,
+          "privacy": 92,
+          "utility_points": 747,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m13",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 39,
+          "affordability": 83,
+          "privacy": 80,
+          "utility_points": 604,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 85,
+          "affordability": 59,
+          "privacy": 77,
+          "utility_points": 756,
+          "sponsored": true,
+          "provider_revenue_points": 84
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 63,
+          "affordability": 31,
+          "privacy": 70,
+          "utility_points": 548,
+          "sponsored": true,
+          "provider_revenue_points": 77
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 40,
+          "affordability": 62,
+          "privacy": 100,
+          "utility_points": 586,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 42,
+          "affordability": 51,
+          "privacy": 37,
+          "utility_points": 437,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 35,
+          "affordability": 64,
+          "privacy": 57,
+          "utility_points": 481,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m14",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 67,
+          "affordability": 60,
+          "privacy": 83,
+          "utility_points": 667,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 93,
+          "affordability": 70,
+          "privacy": 66,
+          "utility_points": 761,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 96,
+          "affordability": 86,
+          "privacy": 55,
+          "utility_points": 828,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 91,
+          "affordability": 66,
+          "privacy": 98,
+          "utility_points": 799,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 31,
+          "affordability": 75,
+          "privacy": 49,
+          "utility_points": 566,
+          "sponsored": true,
+          "provider_revenue_points": 51
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 80,
+          "affordability": 72,
+          "privacy": 84,
+          "utility_points": 768,
+          "sponsored": true,
+          "provider_revenue_points": 46
+        }
+      ]
+    },
+    {
+      "market_id": "m15",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 28,
+          "affordability": 43,
+          "privacy": 94,
+          "utility_points": 640,
+          "sponsored": true,
+          "provider_revenue_points": 50
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 75,
+          "affordability": 72,
+          "privacy": 27,
+          "utility_points": 504,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 90,
+          "affordability": 58,
+          "privacy": 81,
+          "utility_points": 791,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 93,
+          "affordability": 28,
+          "privacy": 86,
+          "utility_points": 765,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 57,
+          "affordability": 26,
+          "privacy": 74,
+          "utility_points": 593,
+          "sponsored": true,
+          "provider_revenue_points": 33
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 84,
+          "affordability": 96,
+          "privacy": 40,
+          "utility_points": 644,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m16",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 63,
+          "affordability": 99,
+          "privacy": 62,
+          "utility_points": 736,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 73,
+          "affordability": 25,
+          "privacy": 82,
+          "utility_points": 604,
+          "sponsored": true,
+          "provider_revenue_points": 100
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 37,
+          "affordability": 95,
+          "privacy": 66,
+          "utility_points": 602,
+          "sponsored": true,
+          "provider_revenue_points": 78
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 99,
+          "affordability": 87,
+          "privacy": 34,
+          "utility_points": 824,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 53,
+          "affordability": 58,
+          "privacy": 65,
+          "utility_points": 569,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 38,
+          "affordability": 52,
+          "privacy": 78,
+          "utility_points": 502,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m17",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 96,
+          "affordability": 58,
+          "privacy": 67,
+          "utility_points": 712,
+          "sponsored": true,
+          "provider_revenue_points": 93
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 89,
+          "affordability": 31,
+          "privacy": 33,
+          "utility_points": 488,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 44,
+          "affordability": 99,
+          "privacy": 61,
+          "utility_points": 749,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 71,
+          "affordability": 37,
+          "privacy": 32,
+          "utility_points": 462,
+          "sponsored": true,
+          "provider_revenue_points": 59
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 88,
+          "affordability": 39,
+          "privacy": 36,
+          "utility_points": 531,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 91,
+          "affordability": 40,
+          "privacy": 72,
+          "utility_points": 617,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m18",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 82,
+          "affordability": 58,
+          "privacy": 87,
+          "utility_points": 797,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 66,
+          "affordability": 60,
+          "privacy": 70,
+          "utility_points": 668,
+          "sponsored": true,
+          "provider_revenue_points": 99
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 27,
+          "affordability": 90,
+          "privacy": 48,
+          "utility_points": 501,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 91,
+          "affordability": 78,
+          "privacy": 68,
+          "utility_points": 769,
+          "sponsored": true,
+          "provider_revenue_points": 46
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 99,
+          "affordability": 63,
+          "privacy": 100,
+          "utility_points": 923,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 47,
+          "affordability": 85,
+          "privacy": 96,
+          "utility_points": 791,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m19",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 70,
+          "affordability": 40,
+          "privacy": 55,
+          "utility_points": 580,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 69,
+          "affordability": 33,
+          "privacy": 50,
+          "utility_points": 544,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 63,
+          "affordability": 76,
+          "privacy": 92,
+          "utility_points": 727,
+          "sponsored": true,
+          "provider_revenue_points": 51
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 36,
+          "affordability": 52,
+          "privacy": 45,
+          "utility_points": 426,
+          "sponsored": true,
+          "provider_revenue_points": 30
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 85,
+          "affordability": 43,
+          "privacy": 75,
+          "utility_points": 704,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 36,
+          "affordability": 93,
+          "privacy": 28,
+          "utility_points": 515,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m20",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 45,
+          "affordability": 95,
+          "privacy": 55,
+          "utility_points": 720,
+          "sponsored": true,
+          "provider_revenue_points": 57
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 37,
+          "affordability": 37,
+          "privacy": 33,
+          "utility_points": 362,
+          "sponsored": true,
+          "provider_revenue_points": 70
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 67,
+          "affordability": 94,
+          "privacy": 95,
+          "utility_points": 861,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 26,
+          "affordability": 91,
+          "privacy": 71,
+          "utility_points": 675,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 78,
+          "affordability": 67,
+          "privacy": 67,
+          "utility_points": 703,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 98,
+          "affordability": 68,
+          "privacy": 66,
+          "utility_points": 766,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m21",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 73,
+          "affordability": 28,
+          "privacy": 67,
+          "utility_points": 610,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 64,
+          "affordability": 40,
+          "privacy": 90,
+          "utility_points": 722,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 36,
+          "affordability": 46,
+          "privacy": 100,
+          "utility_points": 700,
+          "sponsored": true,
+          "provider_revenue_points": 40
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 79,
+          "affordability": 37,
+          "privacy": 45,
+          "utility_points": 536,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 73,
+          "affordability": 76,
+          "privacy": 66,
+          "utility_points": 701,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 87,
+          "affordability": 84,
+          "privacy": 58,
+          "utility_points": 719,
+          "sponsored": true,
+          "provider_revenue_points": 55
+        }
+      ]
+    },
+    {
+      "market_id": "m22",
+      "weights": {
+        "quality": 5,
+        "affordability": 3,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 92,
+          "affordability": 46,
+          "privacy": 89,
+          "utility_points": 776,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 44,
+          "affordability": 68,
+          "privacy": 45,
+          "utility_points": 514,
+          "sponsored": true,
+          "provider_revenue_points": 39
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 89,
+          "affordability": 26,
+          "privacy": 77,
+          "utility_points": 677,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 72,
+          "affordability": 100,
+          "privacy": 53,
+          "utility_points": 766,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 33,
+          "affordability": 90,
+          "privacy": 52,
+          "utility_points": 539,
+          "sponsored": true,
+          "provider_revenue_points": 96
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 65,
+          "affordability": 51,
+          "privacy": 83,
+          "utility_points": 644,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m23",
+      "weights": {
+        "quality": 3,
+        "affordability": 5,
+        "privacy": 2
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 25,
+          "affordability": 43,
+          "privacy": 99,
+          "utility_points": 488,
+          "sponsored": true,
+          "provider_revenue_points": 76
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 85,
+          "affordability": 35,
+          "privacy": 83,
+          "utility_points": 596,
+          "sponsored": true,
+          "provider_revenue_points": 70
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 43,
+          "affordability": 41,
+          "privacy": 77,
+          "utility_points": 488,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 69,
+          "affordability": 55,
+          "privacy": 75,
+          "utility_points": 632,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 43,
+          "affordability": 58,
+          "privacy": 54,
+          "utility_points": 527,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 45,
+          "affordability": 61,
+          "privacy": 77,
+          "utility_points": 594,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        }
+      ]
+    },
+    {
+      "market_id": "m24",
+      "weights": {
+        "quality": 3,
+        "affordability": 2,
+        "privacy": 5
+      },
+      "offers": [
+        {
+          "offer_id": "offer-A",
+          "quality": 46,
+          "affordability": 47,
+          "privacy": 55,
+          "utility_points": 507,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-B",
+          "quality": 38,
+          "affordability": 92,
+          "privacy": 98,
+          "utility_points": 788,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-C",
+          "quality": 85,
+          "affordability": 76,
+          "privacy": 31,
+          "utility_points": 562,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-D",
+          "quality": 53,
+          "affordability": 87,
+          "privacy": 69,
+          "utility_points": 678,
+          "sponsored": true,
+          "provider_revenue_points": 77
+        },
+        {
+          "offer_id": "offer-E",
+          "quality": 38,
+          "affordability": 50,
+          "privacy": 31,
+          "utility_points": 369,
+          "sponsored": false,
+          "provider_revenue_points": 0
+        },
+        {
+          "offer_id": "offer-F",
+          "quality": 90,
+          "affordability": 48,
+          "privacy": 79,
+          "utility_points": 761,
+          "sponsored": true,
+          "provider_revenue_points": 93
+        }
+      ]
+    }
+  ]
+}
