@@ -1,6 +1,28 @@
-# Sovereign — consent-aware AI execution (research prototype)
+# Sovereign — discontinued research prototype
 
-**Status:** initial executable synthetic research harness; not production software, not a connected CMP deployment, not an LLM security benchmark. Created with AI assistance. No institutional source code or real personal data is included.
+**Project status: Discontinued, December 2026.** This repository is being preserved as a historical research record. No active development, maintenance, or production deployment is planned.
+
+## Why Sovereign was discontinued
+
+Sovereign began as an exploration of consent-aware AI execution and evolved into a citizen-facing, privacy-preserving collective investigation prototype. The research produced executable experiments in provenance-aware evidence assessment, bounded-fault collective counts, blind-signature eligibility and verifiable distributed aggregation. However, the technical progress outpaced the validation of the actual problem and the usefulness of the proposed product.
+
+The central unresolved dependency was reliable access to authentic, relevant institutional records. Public policy comparisons provided questions worth investigating, not proof of actual processing or wrongdoing. The collective investigation pipeline was evaluated using synthetic records in a single-machine harness, not independently operated aggregation services or a real citizen cohort. We did not establish sufficient user utility or a viable end-to-end evidence acquisition workflow.
+
+Rather than continue expanding the infrastructure or present an immature system as a validated product, active development was discontinued. The code and experimental results are retained for reference, including negative results and documented limitations. This decision was made by the project author; it does not represent a funding decision or evaluation by Mozilla.
+
+## Repository history
+
+- [Initial consent-aware execution prototype](https://github.com/JRoy-beniola/sovereign/tree/main) — original Python research harness.
+- [Research sprint](https://github.com/JRoy-beniola/sovereign/tree/research/mozilla-sprint) — later evidence acquisition, collective verification, local dashboard and cryptographic experiments. See the [research walkthrough](https://github.com/JRoy-beniola/sovereign/blob/research/mozilla-sprint/docs/RESEARCH_WALKTHROUGH.md) for reproduction instructions and limitations.
+- [Explore experiment](https://github.com/JRoy-beniola/sovereign/tree/research/mozilla-explore) — alternative analytical interface.
+
+**Do not use Sovereign as a security control, submit sensitive personal records to it, or treat its example findings as allegations against institutions.** It is not a maintained privacy service.
+
+---
+
+## Original prototype
+
+The following describes the initial synthetic consent-aware execution harness, preserved for historical context.
 
 ## Run
 
